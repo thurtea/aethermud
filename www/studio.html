@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AetherMUD Studio - AetherMUD staff</title>
+  <meta name="description" content="AetherMUD Studio guide.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <nav class="site">
+    <a href="staff.html">Staff guides</a>
+    <a href="admin.html">Admin</a>
+    <a href="domain.html">Domain</a>
+    <a href="coding.html">Coding</a>
+    <a href="qcs.html">QCS</a>
+    <a href="roleplay.html">Roleplay</a>
+    <a href="apprentice.html">Apprentice</a>
+    <a href="studio.html" aria-current="page">Studio</a>
+  </nav>
+  <p class="notice">Staff only. This page is not part of the public site.</p>
+
+  <h1>AetherMUD Studio</h1>
+  <p>Studio is how the staff work on the game. There are two parts: the desktop app every staff member runs on their
+  own computer, and the Tasks console the owner runs on the server.</p>
+
+  <h2 id="app">The desktop app (version 2.0.1)</h2>
+  <p>It runs on Windows, Mac and Linux and talks to the server over SSH with your own key. It never asks for your
+  wizard password, never stores it, and never types commands into the game for you.</p>
+  <p>Downloads: <a href="downloads/studio/AetherMUDStudio-2.0.1-win-x64.zip">Windows</a>,
+  <a href="downloads/studio/AetherMUDStudio-2.0.1-osx-arm64.tar.gz">Mac (Apple silicon)</a>,
+  <a href="downloads/studio/AetherMUDStudio-2.0.1-osx-x64.tar.gz">Mac (Intel)</a>,
+  <a href="downloads/studio/AetherMUDStudio-2.0.1-linux-x64.tar.gz">Linux</a>
+  (<a href="downloads/studio/SHA256SUMS">checksums</a>). They aren't code-signed yet, so Windows will warn you the
+  first time and a Mac needs one extra step; the <a href="downloads/studio/README.md">install notes</a> explain both.</p>
+
+  <h3>Logging in</h3>
+  <p>Type <code>studio login</code> in the game. You'll get a one-time code that's good for five minutes; paste it into
+  Studio's Staff tab. The game tells Studio your rank, and the tab renames itself to match. My commands lists
+  everything your rank can do in the game.</p>
+  <h3>Client</h3>
+  <p>A simple MUD client. You log in at the game's own prompt, and Studio doesn't save anything you type.</p>
+  <h3>Files and Help</h3>
+  <p>Browse the game's code and the help pages, limited to what your rank is allowed to read. /secure, the logs and
+  player saves never show up.</p>
+  <h3>Editor</h3>
+  <p>Write LPC with syntax highlighting and line numbers. Everything you save is a draft on the server; the live game
+  isn't touched. Compile check builds your draft in a private copy of the game and shows any errors, Diff shows what
+  you've changed, and Send for review hands it to an admin. Where you can write depends on your rank:</p>
+  <ul>
+    <li>Domain wizards: your own domain, apart from its adm/ folder.</li>
+    <li>Coding wizards: your own realm.</li>
+    <li>Admins: everything under /domains and /realms.</li>
+    <li>Roleplay wizards and apprentices: read only.</li>
+    <li>Nobody edits /secure, /std, /cmds, the logs or player saves from Studio.</li>
+  </ul>
+  <h3>Reviews (admins)</h3>
+  <p>The Staff tab lists everything waiting for a decision: skill, language and occupation grants, domain resets and
+  file changes. For a file change, View file change shows exactly what's different. Approve or reject it. An approved
+  grant is collected by the character in the game (<code>studio apply &lt;id&gt;</code>); an approved file goes live
+  when the owner applies it.</p>
+  <h3>Area Editor</h3>
+  <p>Copy an existing area into a review project and edit its rooms: descriptions, exits, smells, sounds, search text
+  and items. Export only ever writes into the review area, and only after you confirm the summary.</p>
+
+  <h2 id="tasks">Tasks console (owner)</h2>
+  <p>A terminal app on the server for keeping the game running:</p>
+  <ul>
+    <li>Check whether the game is up, and restart it (it asks first whether everyone has logged out).</li>
+    <li>Read the error log, the runtime log, restarts and crashes, and any crash reports Studio has sent in.</li>
+    <li>Compile-check any file in a private copy of the game.</li>
+    <li>See staff requests and put an approved file live. The old version is backed up first, and you're shown the
+    <code>update</code> command to type.</li>
+    <li>Draft the next set of instructions for Claude Code.</li>
+  </ul>
+
+  <h2 id="rules">The ground rules</h2>
+  <ul>
+    <li>Nothing goes live without an admin's review and the owner applying it.</li>
+    <li>Studio shows you the <code>update</code> command but never runs it.</li>
+    <li>Changes to the core (/std, /secure) need a full restart, so everyone logs out first.</li>
+  </ul>
+
+  <footer>AetherMUD, a post-apocalyptic science-fantasy MUD. Runs on FluffOS with an LPC mudlib.</footer>
+</body>
+</html>

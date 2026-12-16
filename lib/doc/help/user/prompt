@@ -1,0 +1,53 @@
+PROMPT: Choose the prompt shown when the game waits for your next command
+
+Syntax: prompt
+        prompt rifts
+        prompt plain
+        prompt <text>
+        setenv PROMPT <text>
+
+QUICK START
+  The Rifts status prompt is the default. It shows your health and
+  powers every time the game waits for a command.
+                 An MDC-bodied character sees:
+                   [MDC 5000/5000 PPE 0/0 ISP 0/0] >
+                 A character with hit points and S.D.C. sees:
+                   [HP 30/30 SDC 40/40 PPE 0/0 ISP 0/0] >
+                 PPE (magic energy) and ISP (psionic power) always show,
+                 even at 0/0. The numbers are the same ones 'score' shows.
+  prompt rifts   switches back to the status prompt.
+  prompt plain   uses the plain "> " prompt instead.
+  prompt         shows your current setting.
+
+  The prompt is refreshed each time the game asks for a command, and your
+  choice is kept when you quit and log in again. A prompt you chose
+  yourself (prompt plain, prompt <text>, setenv PROMPT) is never changed.
+
+CUSTOM PROMPTS
+  prompt <text> (or setenv PROMPT <text>) uses your own text. These
+  tokens are replaced by their values:
+
+  Rifts tokens (braces required):
+    ${status}  the whole Rifts block shown by 'prompt rifts'
+    ${body}    MDC cur/max, or HP cur/max and SDC cur/max
+    ${ppe}     PPE cur/max, for example PPE 0/0
+    ${isp}     ISP cur/max, for example ISP 0/0
+    ${hp} ${maxhp} ${sdc} ${maxsdc} ${mdc} ${maxmdc}   single numbers
+
+  Older tokens (kept for existing prompts):
+    $h, $H     Nightmare hit points and their maximum
+    $g, $G     Nightmare MP and its maximum
+    $i, $I     Nightmare SP and its maximum
+    $v, $V     "invis"/"INVIS" or "hid"/"HID" when you are not visible
+    $C         the number of your next command
+    $N, $n     your name (capitalized, lower case)
+    $M, $m     the name of the MUD
+    $D         your current directory (staff only; empty for players)
+  $g/$G and $i/$I are NOT ISP or PPE; use ${isp} and ${ppe} for those.
+  Unknown tokens are removed.
+
+EXAMPLE
+  prompt ${body} ${ppe} >
+  shows:  HP 30/30 SDC 40/40 PPE 10/20 >
+
+SEE ALSO: score, sbar

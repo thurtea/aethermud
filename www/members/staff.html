@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Staff - AetherMUD members</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <nav class="site">
+    <a href="index.html">Members</a>
+    <a href="play.html">Playing</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="downloads.html">Downloads</a>
+    <a href="staff.html" aria-current="page">Staff</a>
+    <a href="building.html">Building</a>
+    <a href="studio.html">Studio</a>
+  </nav>
+  <h1>Staff</h1>
+  <p>Every new wizard starts as an apprentice. An admin gives a permanent role later.</p>
+
+  <h2 id="rules">Rules for changing the game</h2>
+  <ul>
+    <li>Write changes in Studio's Editor. They stay drafts until you send them for review.</li>
+    <li>An admin reviews every change. Nothing goes live without that and the owner putting it in.</li>
+    <li>After a change goes live, someone types the <code>update</code> command Studio shows. Changes to /std or
+    /secure need a full restart, done by the owner once everyone is logged out.</li>
+    <li>Look at the error log after any change.</li>
+    <li>Don't make up numbers for races, occupations or spells. Use what exists, or ask an admin.</li>
+  </ul>
+
+  <h2 id="apprentice">Apprentice</h2>
+  <p>You get a workroom, the basic file tools (<code>ed</code>, <code>cat</code>, <code>ls</code>), the cre channel and
+  a kit. Type <code>kit</code> to choose a track and send in your work:</p>
+  <ul>
+    <li>Roleplay: a quest or campaign idea. A domain wizard reviews it; a coding wizard builds it.</li>
+    <li>Domain: an area outline, approved by a domain wizard.</li>
+    <li>Coding: rooms and NPCs in your realm, reviewed by a domain wizard and checked by a coding wizard.</li>
+  </ul>
+  <p>When your work is marked ready, an admin gives you a role with <code>setrole</code>. In the game:
+  <code>help apprentice</code>, <code>help kit</code>.</p>
+
+  <h2 id="coding">Coding wizard</h2>
+  <p>You build rooms, NPCs and items in your realm or a domain you've been given, and the roleplay ideas that get
+  approved. Tools: the Staff of Creation (see <a href="building.html">Building</a>), <code>review</code> for
+  apprentice coding work, the file tools, and Studio's Editor and Area Editor.</p>
+
+  <h2 id="domain">Domain wizard</h2>
+  <p>Tool: the Staff of Dominion (<code>dominate</code>). Its menu creates domains, hands them to coding wizards,
+  grants and removes building access, resets a domain's rooms, reviews apprentice work (option 10) and runs vendor
+  stalls (option 11: stand in the room, create the stall, give it an owner; owners use <code>stall</code>, buyers
+  <code>list</code> and <code>buy</code>; credits only). In Studio you may edit your own domain, except its adm/
+  folder.</p>
+
+  <h2 id="roleplay">Roleplay wizard</h2>
+  <p>Tools: the RP Skill Tool (<code>rptool</code>), the Tattoo Gun (<code>inscribe</code>) and the request mailbox in
+  your workroom.</p>
+  <ul>
+    <li>Skills: players ask with <code>skillrequest &lt;N&gt;</code>. In your workroom: <code>read mailbox</code>,
+    <code>take request</code>, <code>read slip</code>, then <code>approve slip</code> or <code>deny slip</code>.</li>
+    <li>Occupations: players see theirs with <code>occs</code> and ask by <code>tell</code>. Grant one with the RP Skill
+    Tool, option 8; it checks the rules first.</li>
+    <li>Titles: players of level 10 and up use <code>request title &lt;title&gt;</code>.</li>
+    <li>Psionic powers after creation come only from a roleplay grant.</li>
+  </ul>
+
+  <h2 id="admin">Admin</h2>
+  <p>Admins have every tool above plus the Staff of Demotion. <code>makewiz &lt;player&gt;</code> makes an apprentice;
+  <code>setrole &lt;player&gt; admin|domain|coding|rp</code> gives the permanent role. Admins review file changes and
+  requests on Studio's Staff tab.</p>
+  <footer>AetherMUD members area. Please don't share these pages or files outside the team.</footer>
+</body>
+</html>

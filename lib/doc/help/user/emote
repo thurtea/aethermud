@@ -1,0 +1,23 @@
+EMOTE: Show an action to the room
+
+Syntax: emote <text>
+        :<text>
+        ;<text>
+
+DESCRIPTION:
+  Everyone in the room sees your name followed by your text. Each person
+  sees the name they know you by, so someone you have not introduced
+  yourself to sees a description instead. ':' and ';' are shortcuts for
+  emote and need no space after them.
+
+  There are no separate commands for smiles, nods, waves and the like.
+  Write the action you want with emote.
+
+EXAMPLES:
+  emote leans on the bar and watches the door.
+  :nods slowly.
+  ;grins.
+
+  Others see: Thurtea nods slowly.
+
+SEE ALSO: pemote, say, whisper, tell, ooc

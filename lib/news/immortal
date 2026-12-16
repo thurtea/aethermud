@@ -1,0 +1,39 @@
+                    === AETHERMUD STAFF NEWS ===
+
+Shown only to staff (creator and up), once each time this page changes.
+
+Your tools
+  At login you receive the tools of your position. Every tool checks
+  your position again each time you use it, so holding a tool gives no
+  power by itself.
+    arch, head arch    staff of demotion, staff of dominion,
+                       staff of creation, RP skill tool, tattoo gun
+    creator, immortal  staff of creation
+    rp_wiz             RP skill tool, tattoo gun, skill slip
+    domain_wiz         staff of dominion
+    apprentice         apprentice kit (type 'kit' to start your track)
+  A missing tool is given back at your next login. Your workroom's
+  reference book has a command summary: read book
+
+How changes reach the game
+  Nobody edits the live library by hand. A change is built and tested in
+  a private copy of the game first. The owner then installs it with an
+  installer that checks every file, refuses while anyone is connected,
+  keeps a backup and can roll back. Changes to inherited /std/ code and
+  to /secure/ need a full stop and start of the game.
+
+Automatic reboot
+  The game reboots itself about 24 hours after each start. A 20-minute
+  Armageddon countdown is broadcast first.
+
+Testing
+  Never test on a real player's character. Use your test character:
+    testchar designate <name>     then, logged in as that character:
+    testchar accept <your name>   (within 10 minutes)
+    testchar presets              lists the ready-made test setups
+
+AetherMUD Studio
+  studio login     prints a one-time code for the Studio app (staff only)
+
+Reporting
+  bug <text>, typo <text>, idea <text>

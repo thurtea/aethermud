@@ -1,0 +1,11 @@
+REPLY
+
+Syntax: reply <message>
+        reply
+
+Answers the staff member who last sent you a tell, while they are
+online. 'reply' alone shows whom you would answer.
+
+Players cannot use reply to reach other players; use telepathy.
+
+SEE ALSO: tell, telepathy

@@ -1,0 +1,26 @@
+Chi-Town: where to start
+
+Characters from the Americas start at the Chi-Town gate or the Burbs refugee
+camp.  Directions below are from the Chi-Town gate.
+
+HUNTING
+  Bandit camp           south, south, east   (from the refugee camp: south, east)
+  Road bandits camp in a ruined gas station.  They attack on sight, but a new
+  character with the starting vibro-knife can beat them.  New bandits arrive
+  every few minutes.
+
+FIRST QUESTS
+  Stolen Goods          CS quartermaster in the CS armory: north, north, west
+    say work            to take the job: clear three bandits from the camp
+    say done            back at the quartermaster, when the three are dead
+  Praxis Tear Report    CS rift liaison at the Chi-Town gate
+    say rift            to take the job
+    The tear is below the Praxis ley line nexus:
+      south, south, west, north, north, down   then: in, and back out
+    say report          to the liaison when you are back at the gate
+
+  quests                shows your active quests and what is left to do
+
+ADVANCING
+  advance               raises your level once you have the experience
+  help advance          what advancing gives you

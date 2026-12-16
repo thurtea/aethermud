@@ -1,0 +1,206 @@
+PASS Q01 nothing starts before Start Queue
+PASS Q02 Start Queue launches the first item only
+PASS Q03 no second suite starts while the first runs
+PASS Q04 expected unpatched failures do not fail the item (verdict passed)
+PASS Q05 the next item starts automatically after completion
+PASS Q06 queue ends; report says all passed; comparison modes labeled, not failures
+PASS Q07 the same suite cannot be queued twice while pending
+PASS Q08 a second Studio instance attaches instead of launching the same suite again
+PASS Q09 the second instance does not start another suite while one is active
+PASS Q10 a failed candidate blocks the suite that requires it
+PASS Q11 an independent suite still runs after the block
+PASS Q12 setup failure is its own state and the report says it is not a gameplay result
+PASS Q13 the report never claims all passed when items failed or were blocked
+PASS Q14 losing the connection keeps the item running and reports a connection problem
+PASS Q15 after reconnecting the same run is followed (no new start)
+PASS Q16 a start whose answer was lost leaves the item 'starting' without guessing
+PASS Q17 the next refresh finds the run that did start and attaches; nothing launched twice
+PASS Q18 a reopened queue is paused and keeps the run id
+PASS Q19 the reopened queue follows the running item but starts nothing until Resume
+PASS Q20 Resume Queue continues with the next item
+PASS Q21 the running item cannot be removed
+PASS Q22 Stop After Current lets the running suite finish and starts nothing more
+PASS Q23 a pending item can be removed
+PASS Q24 Attach Active Run adopts the existing run into the queued item; nothing started
+PASS Q25 starting the queue while attached does not launch anything new
+PASS Q26 after the attached run ends, the queue starts the next item
+PASS Q27 pending items can be reordered
+PASS Q28 a completed run is added from history with its verdict; nothing started; the queued copy is replaced
+PASS Q29 the report lists overlaid files grouped by batch, and labels worktree hashes as not proof
+PASS Q30 TIMEOUT is its own state, never an assertion failure, and the report says so
+PASS W01 bounds that fit are restored exactly
+PASS W02 off-screen saved coordinates: centered on the primary monitor
+PASS W03 saved on a monitor that is no longer connected: moved to the primary
+PASS W04 a monitor left of the primary (negative coordinates) keeps the window
+PASS W05 different scaling per monitor: stays on the 150% monitor, physical size within its working area
+PASS W06 a 150% laptop: the size is clamped in device-independent units (1280x688 max)
+PASS W07 a 1366x768 display: height clamped to the working area, minimums kept
+PASS W08 a display smaller than the minimum size: minimums shrink so the window still fits
+PASS W09 partly off the right and bottom edges: moved fully onto the monitor
+PASS W10 maximized flag survives; restore bounds avoid a left-side taskbar
+PASS W11 invalid saved values and a missing monitor list fall back safely
+PASS W12 20000 random saved bounds over seven monitor sets: always fully on a monitor and at least the minimum size
+PASS A01 exits: up/down reverse is added, a custom name never gets a reverse, an outside destination is one-way, in/out one-way allowed
+PASS A02 a reverse never replaces an exit the destination already has
+PASS A03 read-only rooms are never changed, not even by a reverse
+PASS A04 generated exits round-trip exactly: standard, vertical, custom and outside paths
+PASS A05 LPC strings are escaped: quotes, backslashes, newlines and tabs round-trip; control characters are refused
+PASS A06 generated rooms follow the conventions: create() and reset(), no spawns or ambient, no smell or listen, /* */ comments only
+PASS A07 room IDs, exit names, destination paths and area names are validated
+PASS A08 only intact Studio files are editable: one changed character or no marker makes the room read-only
+PASS A09 without the sandbox root the area still loads (staging only) and says publishing needs the root
+PASS A10 provisioning creates exactly lib/domains/sandbox after confirming that path, and nothing else
+PASS A11 a hand-written room opens read-only, a save never stages it, and new rooms are staged
+PASS A12 external-edit guard: a file changed since load is never overwritten silently
+PASS A13 a new room whose ID already exists is refused, not overwritten
+PASS A14 traversal and a symlinked area folder are refused; nothing is written outside the root
+PASS A15 publish refuses a failed check, a check of another area or suite, and a bad run id
+PASS A16 publish refuses when a staged file changed after the check
+PASS A17 a good check publishes only the checked files below lib/domains/sandbox/<area>, never deletes, and gives update commands and a goto path
+PASS A18 a live file edited after staging is never overwritten; it reopens read-only
+PASS A19 saving without a room never deletes its staged or live file
+PASS A20 a symlinked sandbox root is refused for provisioning and publishing
+PASS A21 review lists new and changed files with diffs before publishing
+PASS V01 the Redactor replaces player save, mail, account and SSH paths with fixed placeholders and keeps the evidence around them
+PASS V03 Copy Handoff text built in Studio is redacted too
+PASS K01 the current batch loads: exactly the two batch tests, by plain name, both Not run; recorded passes outside the batch are not shown or rerun
+PASS K02 Run This starts exactly the selected test
+PASS K03 a second press (double-click) starts nothing more; the item shows Running
+PASS K04 while running the page knows the current test and what comes next (Run All during a run queues the rest)
+PASS K05 Run All runs the remaining test after the first, one at a time, in order
+PASS K06 a finished test shows Passed with a short explanation and its report is saved to Fedora automatically
+PASS K07 a failed test shows Failed and offers Run Again; an upload that failed says so loudly, with the reason (1.8.3)
+PASS K08 Retry saves the report without rerunning any test
+PASS K09 Run All skips passed tests and does not repeat a failed one (it has a result)
+PASS K10 Run Again reruns exactly the failed test
+PASS K11 a passed test is not started again by Run This
+PASS K12 disconnected during a run: no verified Running is shown, only 'Disconnected. Test status will update when reconnected.'
+PASS K13 a reopened Studio shows the cached run as not verified, never as Running
+PASS K14 reconnecting checks the existing run and never starts a duplicate
+PASS K15 after reconnecting the finished result is shown as Passed (the runner's current-code result)
+PASS K16 a connection failure is reported in one sentence with the error; Retry then loads the batch
+PASS K17 a missing prerequisite is explained in one sentence; a test outside the batch is never started without approval
+PASS K18 once approved, the order is handled internally: the batch test, then the prerequisite, then the test that needs it
+PASS K19 when the prerequisite fails, the test that needs it is not started and says why in one sentence
+PASS K20 Run This on a test whose prerequisite is in the batch runs the prerequisite first without asking
+PASS K21 Stop After Current lets the current test finish and starts nothing more
+PASS K22 after a stop, Run This starts only the pressed test
+PASS K23 an older failed attempt is never shown as the current result (the runner says Not run on this version)
+PASS K25 Run All skips a manual-only request and says so; it still plans the other tests
+PASS K26 every card states its estimated run time; over 30 minutes adds a warning; a manual request says Run All never starts it
+PASS K27 Run This can still start the manual request on purpose
+PASS K24 a test Claude is still preparing cannot be run and says why
+PASS V04 a run restored from disk while disconnected is labeled cached, not RUNNING
+PASS V05 while disconnected nothing is started, a possibly running suite is not queued twice, and the cached state stays unverified
+PASS V06 on connection the exact run id is reconciled with its terminal report and moved to history; nothing started or repeated
+PASS V06b the new queue session does not reuse the old one
+PASS V07 the old run is not in the new queue's combined report, and its own per-run report is still saved
+PASS X01 a friendly alias is shown by name: 'Connected to Fedora', 'Connecting to Fedora...', 'Not connected to Fedora'
+PASS X02 an IPv4 or IPv6 endpoint, or no host at all, gives the plain labels 'Connected', 'Connecting...', 'Not connected'
+PASS X03 an alias that embeds an address (ip-10-1-2-3) is not shown; a fully qualified host name is shown as typed (1.8.4 owner rule: host names stay visible)
+PASS X04 IP literal detection: IPv4, IPv6, bracketed and zoned IPv6 are literals; names, times and version numbers are not
+PASS X05 a connection failure keeps its type and explanation but not an IP endpoint or a resolved address (IPv4, IPv6); a host name stays (1.8.4)
+PASS X06 a changed host key is still refused and explained (CHANGED, check with the owner), without the endpoint
+PASS X07 an unknown host key and a refused login are explained without the endpoint and point to Show address
+PASS X08 connection scrubbing leaves unrelated text alone (times, versions, loopback port lines untouched when no endpoint)
+PASS X09 derived text (Redactor: logs, crash reports, copied failures) drops an IP endpoint (IPv4, IPv6) and counts it; a host name, a plain alias and gameplay text stay (1.8.4)
+PASS X11 the SSH arguments are unchanged from 1.0.0: BatchMode, StrictHostKeyChecking=yes, and the real endpoint passed to ssh as configured
+PASS X12 the masked field shows no characters of the endpoint
+PASS X13 ShouldMask: IP literals, an IPv4 being typed, IPv6 shapes and names embedding an address are masked; host names and empty text are not (1.8.4)
+PASS X14 labels follow the rule: 'Connected to aethermud.com', 'Connected to Fedora', and 'Connected' alone for an IP (1.8.4)
+PASS X15 error and status text: an IP is replaced by '[server address hidden]', a host name is left as written (1.8.4)
+PASS X16 uploaded or logged text (Redactor) keeps a host-name endpoint and loopback, and still removes a non-loopback IPv4 (1.8.4)
+PASS G01 grid: a click creates room_1; a painted stroke creates one room per empty cell; adjacent rooms get no exits by themselves
+PASS G02 automatic cardinal connections only when chosen for a stroke, two-way, never replacing an existing exit
+PASS G03 moving a room keeps its key, file name and every exit; a taken cell is refused
+PASS G04 undo/redo: a move, a typed field (one step for all its keystrokes), a link and a whole painted stroke
+PASS G05 floors and non-grid links round-trip: up/down, diagonal with reverse, custom one-way, off-grid one-way, out to another domain
+PASS G06 examinable items: every alias in one array key, quotes/backslashes/newlines/tabs escaped, read back exactly; bad names, duplicates, empty and non-ASCII refused
+PASS G07 the review summary lists unfinished rooms, invalid paths, exits to rooms that are not in the area and notes exits leaving it; invalid or duplicate IDs are refused
+PASS G08 renaming an unexported room follows its inbound exits in the draft; after export the file name is fixed
+PASS G09 without the review root, preview and export refuse and never create it; provisioning creates exactly lib/domains/review after confirming that path
+PASS G10 export writes only after the confirmed summary: no plan hash or a changed project is refused; then exactly the project's files land in lib/domains/review/mill/
+PASS G11 files on Fedora that are not in the project are listed as kept, never deleted; Open from Fedora shows them read-only with positions, keys and the revision
+PASS G12 external-edit conflicts are refused, never overwritten: a hand-edited file, a hand-written file with the same ID, a generated file changed since the client's base
+PASS G13 containment on the server: traversal, a symlinked area folder, a symlink inside the area, a symlinked root and any other root are refused; the client's Root field is ignored
+PASS G14 Test This Area registers only the exact revision on Fedora (area, revision, every file hash); any change gives a new revision and the old one is refused
+PASS G15 registration is refused while a studio-review check is running (its files are never changed mid-run)
+PASS G16 sandbox drafts stay readable and byte-identical; Copy from Sandbox is an explicit copy into a new review project (exits re-pointed and listed, hand-written rooms not copied); 1.2.0: exporting it is refused because its exits to the uncopied barn and to a room missing from this lib would not resolve
+PASS G17 the review root is never published or promoted by Studio: publish and staging are refused for it; export writes nowhere but lib/domains/review
+PASS G18 unfinished drafts save and reopen with source/license metadata; deleting a room reports its inbound links first and removes them only after that confirmation
+PASS H01 a safe area ID is suggested from the name; Create Area explains every refusal
+PASS H02 with another suite running the area test does not start, says so plainly and offers Run After It; a second press starts nothing
+PASS H03 Run After It waits while the other suite runs and starts exactly one test of the captured revision when it ends
+PASS H04 while the test runs further requests start nothing
+PASS H05 a finished run is Passed, Failed or Could not run from the runner's status; failed checks are listed; the report is confirmed saved on Fedora
+PASS H06 a newer export while waiting is never tested silently: the captured revision is refused, nothing starts
+PASS H07 if another suite wins the start, the runner's refusal is reported as another test running; nothing runs side by side
+PASS H08 without a connection nothing is started and the reason is shown
+PASS H09 next-action hints: empty area paint; rooms select or Connect; selected room describe; ready Export to Fedora (with the review limits); exported not tested; older revision
+PASS P01 Copy Existing Area reads the 7 LoneStar rooms (read only) as copies: each keeps its whole source and origin hash; short, long, exits, items, smell and listen are editable; reset() spawns and set_property() are listed as kept
+PASS P02 round trip: with nothing edited the generated body is byte-identical to the original source, under a Studio marker that records the origin
+PASS P03 the copy points exits between copied rooms at the copies and lists each change; the exit leaving the area keeps its original path; rooms get distinct grid cells
+PASS P04 edits change only the edited calls: every other byte (reset() and spawns, set_smell, set_listen, set_items, properties, #defines, comments) is identical; the result reads back exactly
+PASS P05 export writes the 7 copies only below lib/domains/review/sample_lonestar/ (after the root is provisioned), each a Studio file that keeps its code; the originals are unchanged
+PASS P06 Open from Fedora reads the exported copies back as editable copies with the same text and exits; exporting again changes nothing
+PASS P07 a client without copy support (1.1.1) cannot overwrite a copied room: conflict, nothing written
+PASS P08 unsupported LPC is kept or refused, never flattened: a conditional set_exits, exits also changed by add_exit, set_long from a function, a macro path, a repeated set_short and a call inside a #define lock that field; an @ text block makes the copy read-only; comments, strings and character literals are not mistaken for code
+PASS P09 changing a locked field is refused by the review summary and by the export plan (nothing is written)
+PASS P10 unresolved exits are found before export: an exit to a read-only room that is never exported blocks the summary; an exit to a path with no file is refused by the plan; an exit to an existing room passes
+PASS P11 the copy source is confined: traversal, absolute paths, the review and sandbox roots, folders outside domains/, a missing folder and a symbolic link are refused; nothing is written
+PASS P12 properties of a copy are kept as written: the editor refuses to change them, and a request that changes them anyway is refused (never silently dropped); short stays editable; an added item (E2) is written as one new set_items() call and reads back
+PASS P13 drafts with copies save as .area2.json (Studio 1.1.1 does not list them, so it cannot export them without their code) and reopen exactly; plain drafts stay .area.json
+PASS P14 a copy whose exits are kept as written gets no new or reverse exit and keeps rooms it leads to (no delete or rename); a hand edit to an exported copy opens read-only
+PASS F01 a copy's items, smell and listen are read from its source and editable; search is absent but can be added after set_long(); the copy is marked as read for E2
+PASS F02 round trip: an unchanged copy, and a copy from an older client that carries no items or senses, both generate the original source byte for byte (nothing read as removed)
+PASS F03 editing smell rewrites only that call; every other byte is unchanged and it reads back
+PASS F04 adding search text inserts one call right after the set_long() statement; removing that line gives the original back exactly
+PASS F05 editing and adding items rewrites only set_items(); the names (including several names for one item) and texts read back; smell, listen and reset() spawns are untouched
+PASS F06 emptying an existing smell, listen or search call is refused (Studio never removes code from a copy); nothing is generated
+PASS F07 Studio refuses what it cannot prove safe, with a reason: several set_smell() calls, items also changed by add_item(), a non-default listen, a function as search text, a conditional set_items()
+PASS F08 a locked field ignores edits in the draft (the text box is disabled and the draft refuses the change)
+PASS F09 a new room writes smell, listen and search as "default" calls that read back exactly; a room without them generates no such call (rooms from earlier versions are unchanged)
+PASS F10 export of an edited copy: the plan announces e2; the exported room reads back with the new smell, search and item text and keeps listen and its reset() spawns; the other six copies are exactly what E1 writes for them (only their exits re-pointed at the copies; items, smell and listen untouched)
+PASS F11 an older client (no E2 fields) previewing the exported area changes nothing: every file is unchanged, so its items and senses are never dropped
+PASS F13 the 1.2.0 export on Fedora (sample_lonestar_e1, 7 copies) regenerates byte for byte with 1.4.0 when unchanged: header and body stable, so no file is rewritten
+PASS F12 sense text is checked like descriptions (ASCII, no control characters, at most 2000 characters)
+PASS C01 a castle room generates the CASTLE_ROOM define and inherit plus one literal call per secret way, locked way and trigger, and reads back exactly
+PASS C02 a room without castle data generates as before (inherit ROOM, no castle lines)
+PASS C03 castle data is checked with a reason: an unknown direction, a direction the room already uses, a reserved verb, a trigger opening no secret, data without Castle ticked, a copied room, a bad key id
+PASS C04 Generate Floor from Template: floor 1 is castle/f001 with 8 corridor rooms, 4 side pairs and a stair (17 rooms) on distinct cells, all castle rooms, all exits two-way, stair down to castle/lobby/stair; floor 0 is castle/lobby with no way down
+PASS C05 template text is PLACEHOLDER and counts as unfinished for every room, so export waits until the author writes real text
+PASS C06 export: castle rooms are refused while castle_room.c is not on Fedora and accepted once it is; the plan announces 'castle'; a secret way to a room that does not exist is refused like an exit
+PASS C07 the static validator of Test This Area accepts a generated castle room (CASTLE_ROOM is the only other inherit it accepts)
+PASS C09 NOT APPLICABLE: the castle drafts folder is not on this machine
+PASS C08 the inspector's line form shows room IDs of the area and parses them back to full paths
+PASS T01 IAC WILL ECHO turns echo off, is answered with IAC DO ECHO and is not shown
+PASS T02 IAC WONT ECHO turns echo back on and is answered with IAC DONT ECHO
+PASS T03 other options are refused (DO x -> WONT x, WILL x -> DONT x), subnegotiation skipped, IAC IAC is one 0xFF
+PASS T04 UTF-8 split across reads decodes once ('é€')
+PASS T05 a typed line goes out as UTF-8 with CR LF
+PASS T06 ANSI bold green is kept as a colored bold run and reset afterwards; CR dropped
+PASS T07 other escape sequences are dropped
+PASS T08 a long line wraps at 100 columns at a space; no displayed line is longer than 100
+PASS T09 scrollback keeps the newest lines only (limit 3 of 5)
+PASS T10 a prompt without a newline stays as the partial line
+PASS T11 a line of exactly 100 characters is not wrapped
+PASS T12 client settings keep only host, port, font and size (1.8.0), never a password
+PASS T13 an unknown font falls back to Courier New and a size outside 8-32 is clamped
+PASS T14 row height scales with the size: 15 px at 13 (1.7.1), 23 at 20, 9 at 8, 37 at 32
+PASS Y01 a run that finishes while the queue continues is uploaded at once as a 'progress' revision, with the Studio version
+PASS Y02 after an upload the status line names the Fedora revision folder
+PASS Y03 a failed upload is not silent and is retried automatically after a minute, then saved
+PASS N01 Stop Now with nothing running says so and calls no cancel
+PASS N02 Stop Now cancels exactly the running run id once
+PASS N03 the stopped task ends as cancelled and shows STOPPED, never passed or failed
+PASS N04 the rest of Run All is not started after Stop Now
+PASS N05 Stop Now itself never starts anything, and the queue session is marked stopped
+PASS N06 the stopped run's report is delivered like any finished run
+PASS N07 runner unreachable: the task is not marked stopped, Run All is halted and the message says to retry
+PASS N08 a second Stop Now after reconnecting stops it, and death never starts
+PASS N09 a run that already finished keeps its own result (failed), not Stopped
+PASS N10 the Tasks page shows a stopped run as Stopped with Run Again, not Could not run
+PASS E21 export lines: update for each new or changed room only, then goto the first written room; nothing outside domains/review (1.8.5)
+PASS E22 with nothing written the only line is a goto to the area's first room (1.8.5)
+PASS E23 the command reference shows tools, each folder with its count and names, and refusals as refusals (1.8.5)
+SUMMARY checks 205 / 205

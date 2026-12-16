@@ -1,0 +1,16 @@
+UNLOAD: Move a weapon's charge back into an e-clip
+
+Syntax: unload <weapon>
+        unload <weapon> into <clip>
+
+DESCRIPTION:
+  Moves the shots loaded in an energy weapon back into e-clips you carry
+  that match its ammunition type: the named clip, or otherwise partly
+  charged clips first, then empty ones. No new clip is created. Shots that
+  do not fit in your clips stay in the weapon.
+
+EXAMPLES:
+  unload cp-30
+  unload cp-30 into standard e-clip
+
+SEE ALSO: reload, recharge, wield

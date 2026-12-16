@@ -1,0 +1,47 @@
+VEHICLES
+
+Certain areas of the game contain rideable vehicles such as hover cycles,
+APCs, and the EX-5 Behemoth giant robot.
+
+BASIC VEHICLE COMMANDS
+  enter <vehicle>       board a vehicle in the room
+  exit                  leave your current vehicle
+  drive <direction>     pilot the vehicle in a direction (when powered)
+
+HOVER CYCLE
+  The hover cycle in Monument Square is available to all players.
+  Enter it, then use compass directions to drive it.
+  The cycle can move through vehicle-accessible areas.
+
+EX-5 BEHEMOTH
+  The EX-5 is a massive giant robot found in the buried chamber beneath
+  the Splynn Dimensional Market.  Access the market, dig through the
+  ground patch, then enter the underground chamber.
+  Outside the EX-5 (wherever it is parked):
+    enter ex-5          board it through the hull hatch
+    unlock <pin>        open a locked hatch from outside
+  In the hull:
+    lock <pin>          lock the hatch with the keypad (4-digit PIN)
+    unlock <pin>        unlock the hatch with the keypad
+    out                 leave the EX-5 where it is parked
+  In the cockpit (up from the hull):
+    power on            starts the EX-5 and makes you the pilot
+                        (needs Pilot Robot or Pilot Robot Combat Elite);
+                        takes over the controls if the pilot has left
+    power off           shuts it down (the pilot only)
+    pilot               takes the controls (the pilot only, when powered):
+                        you see the room outside the EX-5, and n, s, e, w,
+                        u, d, ne, nw, se, sw (or the full names) drive it
+    pilot               again, or unpilot or stop: let go of the controls
+                        and see the cockpit again
+    status              shows power, fuel, location, pilot and crew
+    fire <target>       fires the particle beam (5 second recharge); it will
+                        not fire in protected areas or at players
+
+NOTES
+  Vehicles require fuel.  The EX-5 can be refueled only at the fuel pump
+  in the buried chamber: park it there and type 'refuel ex-5'.
+  Not all rooms are vehicle-accessible.  Cramped interiors block vehicle
+  movement.
+
+See also: drive

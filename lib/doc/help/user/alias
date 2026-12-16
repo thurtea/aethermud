@@ -1,0 +1,37 @@
+Alias
+=====
+
+Syntax:
+  alias                      list your aliases
+  alias <word> <command>     add an alias, or change an existing one
+  alias <word>               remove an alias
+  alias $<c> <command>       add a one-character prefix alias
+  alias $<c>                 remove a prefix alias
+
+An alias replaces the first word you type. In the command, $* stands for
+everything you typed after the alias word:
+
+  alias gs give $* to Sal
+  gs credits          becomes   give credits to Sal
+
+Without $* in it, anything typed after the alias word is dropped.
+
+A prefix alias works on the first character instead of the first word. The
+built-in ' is 'say $*', so 'hello becomes say hello; : and ; are emote.
+
+Every new character starts with these aliases:
+
+  n s e w ne nw se sw u d    go in that direction
+  l                          look $*
+  exa                        look at $*
+  i                          inventory
+  bio                        biography
+  '                          say $*
+  : and ;                    emote $*
+
+Aliases are kept with your character. You can hold at most 60 aliases and
+prefix aliases together; remove one before adding another. An alias cannot
+be named alias. Your client (Mudlet, MUSHclient) can keep its own aliases
+and triggers as well.
+
+See also: history, l, i, exa

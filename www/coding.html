@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coding wizard - AetherMUD staff</title>
+  <meta name="description" content="AetherMUD coding wizard guide.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <nav class="site">
+    <a href="staff.html">Staff guides</a>
+    <a href="admin.html">Admin</a>
+    <a href="domain.html">Domain</a>
+    <a href="coding.html" aria-current="page">Coding</a>
+    <a href="qcs.html">QCS</a>
+    <a href="roleplay.html">Roleplay</a>
+    <a href="apprentice.html">Apprentice</a>
+    <a href="studio.html">Studio</a>
+  </nav>
+  <p class="notice">Staff only. This page is not part of the public site.</p>
+
+  <h1>Coding wizard</h1>
+  <p>Position: creator. Role tag: coding.</p>
+
+  <h2 id="tools">Tools</h2>
+  <ul>
+    <li>Staff of Creation: create, modify, add, delete, about, more, clone, purge; <code>review</code> for the apprentice
+    coding queue. The verbs are on the <a href="qcs.html">Quick Creation System</a> page.</li>
+    <li>File tools: <code>ed</code>, <code>cat</code>, <code>ls</code>, <code>cd</code>, <code>more</code>, <code>pwd</code>.</li>
+    <li>AetherMUD Studio: the Area Editor for copying an area into a review project, and the Editor for writing LPC in
+    your realm. It highlights your code, compiles it in a private copy of the game, shows you a diff, and sends it
+    for review when you're happy.</li>
+  </ul>
+
+  <h2 id="realm">Your realm</h2>
+  <pre>/realms/&lt;yourname&gt;/area/room/
+/realms/&lt;yourname&gt;/area/npc/
+/realms/&lt;yourname&gt;/area/weap/
+/realms/&lt;yourname&gt;/area/armor/</pre>
+
+  <h2 id="inherits">What to inherit</h2>
+  <ul>
+    <li>Rooms: <code>ROOM</code> (rooms.h). Spawn NPCs and items in <code>reset()</code> with <code>present()</code>
+    guards; never describe them in the room's long text.</li>
+    <li>NPCs: <code>/std/rifts_npc</code>. Mega-Damage creatures set the property <code>mdc_creature</code> and the MDC and
+    max_MDC stats.</li>
+    <li>Weapons: <code>/std/weapon</code>. Armor: <code>/std/armour</code>. Containers use
+    <code>set_max_encumbrance()</code>.</li>
+  </ul>
+
+  <h2 id="job">Your job</h2>
+  <p>You build: rooms, NPCs and items in your realm or a domain you've been given, plus the roleplay proposals that get
+  approved. Promotions and player skills aren't your job. When a new NPC or item needs stats, borrow them from
+  something that already exists or from the owner's table, and get an admin to approve them.</p>
+
+  <footer>AetherMUD, a post-apocalyptic science-fantasy MUD. Runs on FluffOS with an LPC mudlib.</footer>
+</body>
+</html>

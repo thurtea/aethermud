@@ -1,0 +1,20 @@
+ATTACK: How a hit is resolved
+
+Syntax: kill <target>     (start attacking; see help combat)
+
+Each attack:
+  1. Strike roll (d20 + strike bonus) against the target's auto-parry, or
+     auto-dodge if enabled. A successful parry or dodge stops the attack.
+  2. Damage is rolled: weapon damage dice, or base damage, plus the PS
+     damage bonus.
+  3. The damage passes through the target's protection in order:
+     protective fields, a carried armor talisman (mega-damage only), worn
+     body armor, then the body. See 'help armor'.
+  4. MDC targets lose MDC. SDC targets lose SDC, then HP.
+
+You will see messages when armor absorbs a hit, when it is ruined, and
+when damage gets through to you.
+
+SDC weapons cannot harm MDC beings or breach MDC armor.
+
+SEE ALSO: combat, armor, autoparry, autododge, parry, dodge

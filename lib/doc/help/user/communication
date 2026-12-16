@@ -1,0 +1,45 @@
+Communication Commands
+======================
+
+In-room:
+    say <message>      : Speak to everyone in the room.
+    whisper <who> <msg>: Private in-room message.
+    emote <action>     : Show an action to the room. ":" and ";" are
+                           shortcuts, as in ":waves." There are no
+                           separate social commands; use emote.
+    pemote <text>      : Possessive emote ("Thurtea's eyes narrow.").
+    converse           : Auto-say mode; everything you type is spoken.
+                           Type ** to exit converse mode.
+
+Player-to-player:
+    telepathy <who> <msg> : Psionic mind contact. Both players must be
+                           online. Requires introduction first (see:
+                           introduce). Costs ISP.
+    radio <message>    : Broadcast on your radio frequency (see: radio).
+                           Other players tuned to the same frequency hear
+                           you.
+
+Staff contact:
+    tell <staff> <msg> : Send a private message to online wizard staff.
+                           Mortals cannot tell other mortals; use
+                           telepathy after introducing yourself.
+
+    reply <msg>        : Reply to the last tell you received.
+
+Global:
+    ooc <message>      : Out-of-character channel, visible to all online.
+
+Wizard staff only (see: channels, wiz):
+    newbie, cre, admin, gossip, and legacy guild lines (fighter, mage,
+    etc.) are restricted to wizard staff. Mortals do not have these lines.
+
+Introduction system:
+    introduce <player> : Introduce yourself to a player in the same room.
+                           Both parties learn each other's names.
+                           Required before telepathy or remote psionics
+                           can target another player.
+
+Note:
+    shout and yell are not available to players.
+
+Type 'help <command>' for details on any specific command.

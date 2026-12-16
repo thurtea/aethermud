@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roleplay wizard - AetherMUD staff</title>
+  <meta name="description" content="AetherMUD roleplay wizard guide.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <nav class="site">
+    <a href="staff.html">Staff guides</a>
+    <a href="admin.html">Admin</a>
+    <a href="domain.html">Domain</a>
+    <a href="coding.html">Coding</a>
+    <a href="qcs.html">QCS</a>
+    <a href="roleplay.html" aria-current="page">Roleplay</a>
+    <a href="apprentice.html">Apprentice</a>
+    <a href="studio.html">Studio</a>
+  </nav>
+  <p class="notice">Staff only. This page is not part of the public site.</p>
+
+  <h1>Roleplay wizard</h1>
+  <p>Position: rp_wiz.</p>
+
+  <h2 id="tools">Tools</h2>
+  <ul>
+    <li>RP Skill Tool (<code>tool</code> or <code>rptool</code>).</li>
+    <li>Tattoo Gun (<code>inscribe</code>).</li>
+    <li>The request mailbox in your workroom.</li>
+  </ul>
+
+  <h2 id="skills">Skill requests</h2>
+  <p>Players use <code>skillrequest</code>: alone it lists the skills open to their occupation, <code>skillrequest
+  &lt;N&gt;</code> asks for skill N, and <code>skillrequest cancel</code> withdraws it. Requests arrive in the mailbox:</p>
+  <pre>read mailbox
+take request
+read slip
+approve slip
+deny slip</pre>
+  <p>If the player is offline, they get it the next time they log in.</p>
+
+  <h2 id="occs">Occupation requests</h2>
+  <p>Players don't pick an occupation at creation. They use <code>occs</code> to see what their race and attributes
+  allow, then ask a wizard with <code>tell</code>. Grant it with the RP Skill Tool, option 8 (Assign an OCC); it
+  double-checks the rules before it gives anything.</p>
+
+  <h2 id="titles">Title requests</h2>
+  <p>Players of level 10 or higher ask with <code>request title &lt;title&gt;</code>. Online staff are told at once.</p>
+
+  <h2 id="story">Story work</h2>
+  <p>Apprentices draft campaign and quest ideas in their kit; domain wizards review them, and coding wizards build the
+  good ones. Next up: quests and campaigns you can write yourself, with an admin's approval. Psionic powers after
+  creation only come from a roleplay grant.</p>
+
+  <footer>AetherMUD, a post-apocalyptic science-fantasy MUD. Runs on FluffOS with an LPC mudlib.</footer>
+</body>
+</html>

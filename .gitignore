@@ -1,0 +1,55 @@
+# Driver binaries and their bundled libraries (build or download separately)
+/bin/driver
+/bin/addr_server
+/bin/lib/
+/bin/config.cfg
+/bin/*.out
+driver-modern/src/
+driver-modern/build/
+
+# Player saves and runtime state: never commit
+/lib/secure/save/**
+!/lib/secure/save/**/
+!/lib/secure/save/**/.gitkeep
+/lib/daemon/save/*
+!/lib/daemon/save/.gitkeep
+*.token
+/lib/domains/*/data/*.o
+
+# Logs, temp, staff workrooms
+/lib/log/**
+!/lib/log/**/
+!/lib/log/**/.gitkeep
+/lib/tmp/*
+!/lib/tmp/.gitkeep
+/lib/secure/tmp/*
+!/lib/secure/tmp/.gitkeep
+/lib/adm/tmp/*
+!/lib/adm/tmp/.gitkeep
+/lib/realms/*
+!/lib/realms/.gitkeep
+
+# Local work folders
+/backups/
+/run/
+/dist/
+
+# Build output
+apps/**/bin/
+apps/**/obj/
+apps/**/publish/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+*.htpasswd
+*.pem
+*.key
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store

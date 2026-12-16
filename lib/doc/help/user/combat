@@ -1,0 +1,80 @@
+COMBAT: Palladium Rifts combat system
+
+OVERVIEW:
+  Combat in AetherMUD is based on the Palladium Rifts RPG system.
+  Each character has a set number of Attacks Per Melee (APM) which
+  reset every 15 seconds.
+
+STARTING COMBAT:
+  kill <target>      - Attack a target and enter combat.
+
+APM (Attacks Per Melee):
+  Your APM is based on OCC and Physical Prowess bonus:
+    - Peak fighters (Cyber-Knight, Crazy, Juicer, Tattooed Man): 6
+    - Assassin / Specialist: 5
+    - Military OCC: 4
+    - Magic users: 3
+    - Civilians: 2
+  A high PP stat gives +1 APM (PP 16-19) or +2 APM (PP 20+).
+
+AUTO-PARRY:
+  Free. Always active. Uses your parry bonus against incoming attacks.
+  Type: autoparry to see your current bonus.
+
+AUTO-DODGE:
+  Optional. Costs 1 APM when triggered. Can dodge attacks that parry
+  cannot handle. Disable to conserve APM. Type: autododge to toggle.
+
+YOUR BODY: SDC, HP and MDC
+  Most characters are SDC beings. Damage takes away SDC (your outer
+  toughness) first, then HP (your life).
+  MDC beings (dragons, Atlanteans, some others) have one pool, MDC.
+  SDC weapons cannot harm MDC beings at all; only mega-damage can.
+
+WHAT STOPS A HIT, IN ORDER:
+  1. Protective effects. Tattoo armor and armor spells (Armor of Ithan,
+     Energy Field, Invincible Armor) put a temporary shield around you.
+     It soaks damage first, for SDC and MDC characters alike, and fades
+     when its time runs out or you log out.
+  2. An armor talisman you are carrying soaks mega-damage while it has
+     charge left. It keeps its charge across logins. Recharge it with
+     'activate talisman' (20 PPE).
+  3. Your body armor soaks damage up to its MDC or SDC capacity. Whatever
+     is left of that same hit gets through to you.
+  4. Your body: MDC, or SDC then HP.
+  Clothing, rings, necklaces, goggles and helmets do not soak hits.
+
+RUINED ARMOR AND REPAIR:
+  When body armor reaches 0 it is ruined: it stays on you but no longer
+  protects you, and it stays ruined wherever it goes until repaired.
+  Griz, the weapons dealer in Praxis, repairs armor for credits.
+  See 'help armor' and 'help repair'.
+
+  Against SDC armor, an attack roll below the armor's AR is a glancing
+  blow that does no damage. An MDC weapon ruins SDC armor outright.
+
+UNCONSCIOUS AND DEATH:
+  At 0 HP (SDC beings) or 0 MDC (MDC beings) you fall unconscious and
+  stop fighting.
+  You die at -10 HP (SDC beings) or -20 MDC (MDC beings).
+
+  Lives: you start with 5 lives and gain 1 at levels 2, 3, 4, 5, 8, 11
+  and 14. Losing and regaining a level does not award it again.
+  Every death leaves your corpse where you fell, holding everything you
+  carried and wore. Dying with a life left costs that life. You are
+  found and patched up, then returned to where you fell with a quarter
+  of your HP (or MDC) restored, and you keep a scar. Loot your corpse
+  to get your gear back before it dissolves (about 10 minutes).
+  Dying with no lives left works the same way, but you also lose 10% of
+  your experience (above level 1) and 10% of your credits drop as a
+  credit chip where you fell. There is no permanent death.
+
+ESCAPE:
+  flee    - Run in a random direction. PP-based success, min 30%.
+  stop    - Cease your attacks. Passive enemies may stop too.
+
+TATTOO WEAPONS:
+  Use 'touch <location> tattoo' to summon tattoo weapons.
+  They are MDC and last until their duration expires.
+
+SEE ALSO: attack, armor, repair, flee, stop, autoparry, autododge, touch, eq

@@ -1,0 +1,10 @@
+VERBOSE
+
+Syntax: verbose
+        verbose status
+
+Shows the full room description every time you enter a room.
+This is the normal mode. Type 'brief' to see only the room name
+and exits instead.
+
+SEE ALSO: brief, look

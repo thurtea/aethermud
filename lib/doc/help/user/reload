@@ -1,0 +1,20 @@
+RELOAD: Charge a ranged weapon from an e-clip
+
+Syntax: reload <weapon>
+        reload <weapon> with <clip>
+
+DESCRIPTION:
+  Energy weapons hold their own charge. Reload moves shots from an e-clip
+  you carry into the weapon, up to the weapon's capacity. Shots the weapon
+  cannot hold stay in the clip, and the clip stays with you even when it is
+  empty, so it can be recharged. Shots already loaded are never replaced.
+
+  The clip must match the weapon's ammunition type. A clip's name shows its
+  charge, for example "a standard e-clip (12/30)". Without "with", the first
+  charged clip that fits is used.
+
+EXAMPLES:
+  reload cp-30
+  reload cp-40 with long e-clip
+
+SEE ALSO: unload, recharge, wield

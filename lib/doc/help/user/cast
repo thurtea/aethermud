@@ -1,0 +1,46 @@
+Cast
+====
+
+Syntax:
+  <spellword> [<target>]
+  cast <spellname> [at <target>]
+
+Quickest way: type the spell as one word. Drop the spaces, keep every
+word including "of", and hyphens are optional.
+  armorofithan              cast on yourself
+  armorofithan thurtea      cast on a target
+  firebolt brodkil
+  tongues thurtea
+The spaced name works too (fire bolt brodkil), and so does the prefix:
+  cast <spellname> [at <target>]
+
+Spells that act on the room or on you need no target. Spells that need a
+target use your current opponent in combat, otherwise they ask
+"<Spell> at whom?  Syntax: <word> <target>". A target name that matches
+no one gets "You don't see that here." and costs nothing. A word you do
+not know as a spell gets the normal "What?". Spell words that are also
+commands (fly, tongues, wish, teleport, ...) are listed in help spells;
+adding "spell" to a one-word spell (flyspell) always means the spell.
+
+Same name as a psionic (telekinesis, sense evil, sense magic): the spell is
+used if you know it, otherwise the psionic. "cast" always means the spell
+and "psi" always means the psionic.
+
+Casts a Rifts spell using PPE (Potential Psychic Energy). You must know the
+spell and have enough PPE to pay its cost.
+
+Examples:
+  cast fire bolt at brodkil
+  cast armor of ithan
+  cast cloud of smoke
+
+In combat, casting uses one attack per melee (APM) for that round. One
+attack each round is kept back from your automatic melee for this; if you
+do not use it, it swings as a normal attack before the round ends. With no
+attack left you see "You have no actions left this melee round." and no
+PPE is spent.
+
+Type help spells for the Rifts L1-L5 spell list. Which spells you know
+depends on your O.C.C.
+
+See also: help spells, score, rest

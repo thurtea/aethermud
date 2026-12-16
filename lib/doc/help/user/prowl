@@ -1,0 +1,16 @@
+PROWL
+
+Syntax: prowl
+        prowl on
+        prowl off
+
+Turns prowling on or off. "prowl" alone switches it. While you prowl, each
+time you leave a room your Prowl skill is rolled. On a success the people
+in the room you left do not see you leave. On a failure they see you leave
+as usual. Arriving in a room is not affected.
+
+The roll is the one the roll command makes: your Prowl percentage plus 5
+for each level above 1, at most 98, changed by intoxication or addiction
+effects if you have any, against d100. You need the Prowl skill to prowl.
+
+See also: sneak, roll, skills

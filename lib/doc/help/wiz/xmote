@@ -1,0 +1,88 @@
+XMOTE
+
+Syntax: xmote <player> <position>
+        xmote <player> <level>
+        xmote <player> <level> <position>
+
+Changes a character's staff position (rank), character level, or both.
+Works whether the character is online or offline. This is the direct
+promote and demote command; it does not need any staff tool in hand.
+
+EXAMPLES
+
+  xmote bob player          demote Bob to mortal
+  xmote bob creator         make Bob a coding wizard
+  xmote bob 10              set Bob's character level to 10
+  xmote bob 20 rp_wiz       level 20 and roleplay wizard
+
+POSITIONS
+
+  player, high mortal, ambassador        mortal positions
+  apprentice                             temporary staff
+  creator, domain_wiz, rp_wiz            coding, domain, roleplay wizard
+  arch                                   admin wizard
+  head arch                              head administrator
+
+Type the position exactly as shown. Unknown positions are refused.
+
+WHO MAY USE IT
+
+Admin wizards only (position arch or head arch). The rank check is made
+by the game at the moment of the change, from your CURRENT position:
+
+  - You cannot change your own position.
+  - You cannot grant a position above your own.
+  - An arch cannot change another arch or a head arch.
+    A head arch can change anyone except themself.
+
+A refused change says so and changes nothing.
+
+POSITION VERSUS LEVEL
+
+Position is staff rank. Level is the character's game level. They are
+separate: xmote <player> player changes rank only and leaves level,
+race, OCC, stats, skills, inventory, and location as they were.
+
+What a position change does for an ONLINE character, immediately:
+  - command paths and channels are refreshed
+  - entering a wizard rank: role tag synced, that rank's tools granted
+    (a first promotion from mortal also creates a workroom)
+  - dropping to a mortal rank: role tag and wizard tools removed
+
+For an OFFLINE character the save file is changed; tools follow at the
+next login. Level is never changed unless you give one.
+
+LOGGING
+
+  /log/xmote                    every xmote, OK or REFUSED
+  /log/adm/position_changes     every rank change attempt in the game,
+                                from any command or tool, with result
+
+WARNINGS
+
+  - A demoted character stays where they are, and their login room is
+    not changed (a workroom stays their start room).
+  - A mortal at level 20 or higher counts as a high mortal and gets the
+    high mortal commands. Lower the level separately if that is wanted.
+  - setrole <player> admin would set a head arch to arch; setrole now
+    refuses that, and xmote is the way to set head arch.
+
+RELATED COMMANDS
+
+  xmote       rank and/or level, online or offline, any rank
+  setrole     online wizards only: admin, domain, coding, rp roles
+  makewiz     online mortal to Apprentice; ALSO turns them into a Godling
+              (race, stats, OCC, alignment, start room change)
+  advance     raise an online Rifts character 1 to 5 levels (max 15),
+              rolling HP/SDC/PPE/ISP gains; does not change rank
+  Staff of Demotion menu (type promote or demote while holding it)
+              option 1 promote: also clears chargen flags, raises level
+              to 20 if lower, and moves the character to a workroom
+              option 2 demote: online characters only
+              option 3 set level, plus race, OCC, stats, title, and more
+  update      recompile ONE file (no wildcards)
+  warmboot    recompile whole directory trees (see help warmboot)
+
+SEE ALSO
+
+  setrole, makewiz, advance, warmboot, update, help admin *wizard staff

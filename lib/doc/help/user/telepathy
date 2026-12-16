@@ -1,0 +1,25 @@
+TELEPATHY: Psionic thought communication
+
+Syntax: telepathy <target>
+        telepathy <target> <message>
+        psi telepathy at <target>
+
+DESCRIPTION:
+  Read surface thoughts or send a private psionic message to a target.
+  Costs ISP and one APM in combat.
+
+  telepathy <target>
+      Use the telepathy psionic power on the target (read thoughts).
+
+  telepathy <target> <message>
+      Send a private psionic message to the target.
+
+NOTES:
+  You must know the telepathy power and have enough ISP.
+  A telepathic message reaches another player only when the two of you
+  have been introduced to each other (use introduce when you meet in
+  person). Knowing someone's name is not enough. The other player
+  answers you by telepathy too; 'reply' does not answer telepathy.
+  This command delegates to the standard psi path for thought reading.
+
+SEE ALSO: psi, psionics, psihelp, introduce, tell

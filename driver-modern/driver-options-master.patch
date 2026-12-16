@@ -1,0 +1,54 @@
+diff --git a/src/base/internal/options_internal.h b/src/base/internal/options_internal.h
+index d7e9740..9d7f28f 100644
+--- a/src/base/internal/options_internal.h
++++ b/src/base/internal/options_internal.h
+@@ -66,7 +66,8 @@
+  * through their arguments, and against forgetting to pass a reference
+  * to a function which wants one (or accidentally having a variable modified!)
+  */
+-#define REF_RESERVED_WORD
++/* AetherMUD 2.9 parity: 2.9 has REF_RESERVED_WORD undefined (the lib uses ref as a name). */
++#undef REF_RESERVED_WORD
+ 
+ /* use class keyword for lpc structs */
+ #define STRUCT_CLASS
+diff --git a/src/compiler/internal/lexer_utils.cc b/src/compiler/internal/lexer_utils.cc
+index 9f36df6..db0f97f 100644
+--- a/src/compiler/internal/lexer_utils.cc
++++ b/src/compiler/internal/lexer_utils.cc
+@@ -201,6 +201,10 @@ static keyword_t reswords[] = {
+ #endif
+     {"return", L_RETURN, 0},
+     {"sscanf", L_SSCANF, 0},
++#ifdef HAS_STATUS_TYPE
++    /* AetherMUD 2.9 parity: FluffOS 2.9 lex.c keyword (status = int). */
++    {"status", L_BASIC_TYPE, TYPE_NUMBER},
++#endif
+ #ifndef SENSIBLE_MODIFIERS
+     {"static", L_TYPE_MODIFIER, DECL_NOSAVE | DECL_PROTECTED},
+ #endif
+diff --git a/src/local_options b/src/local_options
+index 70fd317..f38146d 100644
+--- a/src/local_options
++++ b/src/local_options
+@@ -32,12 +32,18 @@
+ #define ED_TAB_WIDTH 8
+ #undef RECEIVE_ED
+ #define RESTRICTED_ED
+-#define SENSIBLE_MODIFIERS
++/* AetherMUD 2.9 parity: the live FluffOS 2.9 build has SENSIBLE_MODIFIERS undefined
++ * (static = nosave + protected, no nosave keyword, public = visible). */
++#undef SENSIBLE_MODIFIERS
++
++/* AetherMUD 2.9 parity: 2.9 local_options defines HAS_STATUS_TYPE (status = int). */
++#define HAS_STATUS_TYPE
+ 
+ /****************************************************************************
+  *                           MISCELLANEOUS                                  *
+  ****************************************************************************/
+-#define DEFAULT_PRAGMAS PRAGMA_WARNINGS + PRAGMA_SAVE_TYPES + PRAGMA_ERROR_CONTEXT + PRAGMA_OPTIMIZE
++/* AetherMUD 2.9 parity: 2.9 uses DEFAULT_PRAGMAS 0. */
++#define DEFAULT_PRAGMAS 0
+ #define SAVE_EXTENSION ".o"
+ #define PRIVS
+ #undef NO_SHADOWS

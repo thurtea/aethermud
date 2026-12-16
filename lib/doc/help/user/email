@@ -1,0 +1,14 @@
+Email
+=====
+
+Syntax:
+  chfn
+
+Your email address is part of your finger information. Type chfn: it asks
+for your name, then for your email address. The value shown in [ ] is the
+current one; press <return> to keep it.
+
+Only arch staff see your email address when they finger you. Other players
+never see it.
+
+See also: chfn, finger

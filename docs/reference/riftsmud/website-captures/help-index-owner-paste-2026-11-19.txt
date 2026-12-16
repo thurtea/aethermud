@@ -1,0 +1,47 @@
+Provenance: pasted by the owner into the development session on 2026-11-19, described as the
+RiftsMUD website's help index ("duplicated from within the game"). Source URL and capture date were
+not recorded. Text below the line is verbatim from the paste, except that its line wrapping
+was kept as received.
+Status: HISTORICAL FEATURE CLUES ONLY. A name here is not evidence that the command, system or help
+file exists or works in AetherMUD. Implementation status is unverified per entry.
+------------------------------------------------------------------------------------------------
+Available Help Files:
+The following help files are duplicated from within the game for your ease of reference. Specific help files for specialized commands, such as bionics, are not listed here.
+
+aberrant    abilities    account    advance    air warlock    alias
+alignment    anarchist    ansi    assassination    assist    assistance
+atlantean nomad    attack    autododge    autoparry    body fixer    bot
+bots    bounty hunter    brief    bug    card    chat
+city rat    coalition grunt    color    colorize    combat    commands
+communication    concept    concept1    concept2    consent    converse
+crazy    cs grunt    cs military specialist    cs ranger    cs samas pilot    cs samas rpa
+cs specialist    cs tech-officer    cs technical officer    cs tech officer    customize    cyber-doc
+cyber-knight    cyberknight    death    delphi juicer    description    diabolic
+disclaimer    disposition    dodge    drop    echo    eject
+email    emote    eq    exa    examine    experience
+face    faq    forger    forget    forward    freelance spy
+get    getting-started    gifted gypsy    give    glitter boy pilot    glitterboy pilot
+goal    greet    harassment    headhunter    help    history
+horror    hyperion juicer    i    icq    idea    index
+information    information sharing    insert    introduce    introduction    introduction2
+iss peacekeeper    iss specter    items    juicer    kill    kittani field mechanic
+kittani warrior    knight    l    language    laugh    left
+levels    lineecho    linerows    line walker    look    map
+master assassin    mercs    misc    miscreant    movement    multi-playing
+multiplaying    mystic    names    nega-psychic    news    ngr mechanic
+ngr soldier    ninja juicer    nomad    ntset protector    occs    ooc
+operator    palmer    palmer2    parry    password    pemote
+picture    pirate    position    post    principled    privacy
+privacy-policy    professional thief    prompt    psihelp    psionics    quests
+quit    radio    religion    remember    remove    reply
+reporting    rest    riftsmud    right    rogue scholar    rogue scientist
+roleplaying    royal knight    rules    rules.990925    rules.old    sailor
+save    saving throws    say    sbar    score    scrupulous
+sentiment    sirname    skills    slave    smuggler    special forces
+staff    starting equipment    stats    stop    suicide    syntax
+take    tattooed-man    tell    testcolor    thank    think
+three strikes policy    tips    trigger    triggers    typo    unload
+unprincipled    unwield    vagabond    vehicles    view    wake
+weapon    wear    whimpy    whisper    who    wield
+wilderness scout    wimpy    withdraw    wizardship    wizardship.old    wizardship2
+worn    www

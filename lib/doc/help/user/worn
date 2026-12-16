@@ -1,0 +1,35 @@
+WORN
+
+Syntax: worn
+
+Displays all armor and equipment your character currently has equipped,
+organized by wear slot (same display as 'eq').
+
+WEAR SLOTS
+  armor         body armor or jacket: the only layer that absorbs hits
+  head          helmet or headgear
+  eyes          goggles or visor
+  neck          necklace or amulet
+  shirt         shirt
+  back          backpack or cape
+  belt          holsters, pouches
+  legs          pants
+  hands         gloves
+  finger        rings (one per finger)
+  feet          boots
+  shield        shield
+
+NOTES
+  Clothing and accessories can be worn together with body armor.
+  Body armor absorbs damage up to its MDC or SDC capacity; anything left
+  over from the same hit gets through to you.
+  At 0 capacity armor is ruined: it stays worn but gives no protection
+  until repaired. See 'help armor' and 'help repair'.
+
+RELATED COMMANDS
+  inventory (inv)    shows items you are carrying
+  wear <item>        puts on a piece of armor or clothing
+  wield <item>       readies a weapon for combat
+  remove <item>      takes off a worn item
+
+See also: armor, eq, inventory, combat, wear, wield, repair

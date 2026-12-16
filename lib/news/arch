@@ -1,0 +1,22 @@
+                    === AETHERMUD ADMIN NEWS ===
+
+Shown only to arch and head arch staff, once each time this page changes.
+
+Installs
+  Only the owner runs installers (scripts/apply-<name>.sh on the server).
+  Each one is run with --check first (read only). It refuses while anyone
+  is connected, keeps one private backup, and prints its rollback line
+  and an after-boot checklist. After every install, look for new lines
+  in lib/log/errors/. No install starts during the reboot countdown.
+
+Ranks and tools
+  promote, demote      staff of demotion (menus)
+  setrole <player> <admin|domain|coding|rp>
+                       sets a staff role and resyncs that member's tools
+  access <read|write|all> to <who> on <file or directory>
+                       file access grants
+  Domain wizards have no domain until write access is granted to them.
+
+Players
+  Real accounts and character saves are never edited by hand. Use the
+  staff tools and commands for every change to a player.

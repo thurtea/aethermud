@@ -1,0 +1,41 @@
+ARMOR: How protection works
+
+LAYERS (checked in this order on every hit):
+  1. Protective fields: tattoo armor (e.g. armor of ithan, shadow armor)
+     and spell armor (Armor of Ithan, Energy Field, Invincible Armor).
+     Temporary. They absorb damage first, for MDC and SDC characters.
+  2. Armor talisman: absorbs mega-damage while simply carried (not worn),
+     until its charge runs out. The charge is kept across logins and
+     reboots. Recharge it with 'activate talisman' (20 PPE).
+  3. Body armor: the one suit you wear (type body armor or jacket).
+     Only body armor absorbs general hits. Helmets, shields, shirts,
+     pants, rings, necklaces and goggles never do.
+  4. Your body: MDC characters lose MDC. SDC characters lose SDC, then HP.
+
+BODY ARMOR:
+  Each suit has a capacity, MDC or SDC (see 'eq' or 'examine <armor>').
+  It absorbs damage until the capacity runs out. Damage left over from
+  that same hit gets through to you.
+  If you wear more than one body layer (e.g. a jacket under a suit), the
+  one with the highest capacity absorbs first.
+
+RUINED ARMOR:
+  At 0 capacity armor is ruined. It stays worn but no longer protects
+  you, and is renamed "ruined <name>". It does not recover by removing,
+  re-wearing, dropping, putting it in a container, handing it to someone
+  else, logging out or a reboot. Only a repair restores it.
+  See 'help repair'.
+  Damaged or ruined armor cannot be stocked in a player shop stall;
+  repair it first.
+
+MDC vs SDC:
+  SDC weapons cannot breach MDC armor. A mega-damage weapon ruins SDC
+  armor outright and the full hit reaches the body.
+  Against SDC armor an attack roll below the armor's AR is a glancing
+  blow that does no damage at all.
+
+CLOTHING AND ACCESSORIES:
+  Shirt, pants, ring, necklace and goggles use their own slots and can be
+  worn with body armor. They are not armor.
+
+SEE ALSO: eq, wear, remove, repair, combat, attack

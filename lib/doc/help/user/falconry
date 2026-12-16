@@ -1,0 +1,27 @@
+FALCONRY AND HAWKS
+
+A falconer trades a trained hunting hawk for the right item. The hawk
+follows you from room to room and is bound to you by its jess, so it
+comes back when you log in again.
+
+Hawks are for roleplay. They do not fight; a companion fights for you.
+
+COMMANDS
+  release hawk          the hawk takes to the air and circles overhead
+  call hawk             calls the hawk back to your arm
+  hawk perch            the hawk lands on your arm and stays
+  hawk scout            the hawk reports what lies in each direction
+
+SPOKEN COMMANDS
+  say hawk fly          say hawk stay         say hawk come
+  say hawk perch        say hawk scout        say hawk hunt
+
+Whether the hawk obeys depends on your Falconry skill. A skilled
+falconer is almost always obeyed; a novice often gets only a squawk.
+
+FEEDING
+The hawk eats the corpse of something you killed, or something your
+companion killed. It leaves the dead creature's belongings on the
+ground first. It never touches a player's corpse.
+
+See also: companion

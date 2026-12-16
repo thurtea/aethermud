@@ -1,0 +1,9 @@
+i
+=
+
+i is a built-in alias for inventory: it lists what you are carrying.
+Anything typed after i is ignored.
+
+Aliases belong to your character; type alias to list yours.
+
+See also: inventory, alias

@@ -1,0 +1,14 @@
+Syntax: collect
+
+Takes equipment that is held for you because you could not carry it:
+
+  - equipment you received but could not carry, such as starting
+    equipment at character creation or the equipment of an OCC given
+    to you by an RP-Wizard;
+  - your own items that no longer fit when you logged in, for example
+    after you became weaker. They keep their damage, charge and
+    contents, and they are never left on the floor.
+
+Anything you still cannot carry stays held, and you are reminded when
+you log in. Drop or store something, then type collect again. Each held
+item is given back to you only once.

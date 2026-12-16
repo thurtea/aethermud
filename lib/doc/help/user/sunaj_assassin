@@ -1,0 +1,55 @@
+Sunaj Assassin
+A secret Atlantean order of killers who hunt practitioners of magic. Sunaj
+conceal their Atlantean identity and operate in shadow, using espionage skills
+and magic tattoos to reach targets other assassins cannot.
+
+HOW TO BECOME ONE:
+  Sunaj Assassin is an Atlantean-only special OCC. It cannot be chosen in
+  character creation and is not granted on request. The order is a secret
+  Atlantean clan: an Atlantean who learns of it in play, and whom it judges
+  suited, may join it. The old unlock (10 player kills plus Atlantean faction
+  standing) no longer exists. Non-Atlanteans cannot join.
+
+WHAT JOINING DOES:
+  - Your OCC becomes Sunaj Assassin.
+  - You are sworn into the order's clan and the Sunaj faction.
+  - Your tattoo slots rise from 16 to 20.
+  - A Shadow Meld tattoo is inscribed on your back.
+  - You receive the Sunaj starting kit (once only, never on re-joining).
+  - You gain the Sunaj skills and +30 PPE.
+
+SUNAJ STARTING KIT:
+  One suit of Sunaj Assassin armor: light, dark Atlantean MDC armor
+    (40 MDC, AR 11) covering torso, arms, and legs. Worn automatically
+    if your body armor slot is free. If you are carrying too much, it is
+    left at your feet instead.
+  Two vibro knives.
+  2d6 x 100 credits, added to your credit balance.
+  No generic assassin kit is given.
+
+STARTING SKILLS:
+  Detect ambush, intelligence, tracking, surveillance systems, disguise,
+  impersonation, prowl, detect concealment, and Expert hand to hand.
+
+SUNAJ TATTOOS:
+  Only a Sunaj Assassin may bear these. A tattoo artist cannot inscribe them
+  on anyone else.
+
+  Shadow Meld      Power.   Invisible in shadow for 10 min. PPE 6.
+                            (back or left shoulder) Signature Sunaj tattoo.
+  Shadow Step      Power.   +15 prowl, +15 stealth for 3 min. PPE 4.
+                            (right or left calf)
+  Sunaj War Mark   Power.   +5 PS for 5 min. PPE 8.
+                            (chest or right shoulder)
+  Predator's Eye   Passive. +10 tracking, detect ambush, detect concealment.
+                            (face or neck)
+  Serpent's Grace  Passive. +10 defense. (right or left upper arm)
+  Silent Hunter    Passive. +5 prowl, +10 stealth. (right or left leg)
+  One Hundred Eyes Passive. See all invisibles, detect ambush. (chest or back)
+
+  Passive tattoos are always on. Power tattoos are used with
+  'tattoo activate <name>'.
+
+PPE / ISP: Base PPE 25, +6 per level. No starting ISP.
+
+See also: help clan, help tattoo, help occs

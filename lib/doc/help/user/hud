@@ -1,0 +1,11 @@
+HUD
+
+Syntax: hud
+
+PLACEHOLDER, not recreated from RiftsMUD 2.1 (owner decision N10, 2026-12-01).
+
+While you wear power armor, its heads-up display shows one green line: the
+suit, its armor M.D.C., and your own H.P. and S.D.C. The line appears once
+when you put the suit on; type hud to see it again.
+
+SEE ALSO: score, eq

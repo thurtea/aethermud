@@ -1,0 +1,22 @@
+REPAIR: Fixing damaged or ruined armor
+
+Syntax: repair <armor>     (to Griz, the weapons dealer in Monument
+                             Square, Praxis)
+
+  Griz restores MDC or SDC rated armor you are wearing or carrying to
+  full capacity, including ruined armor.
+
+PRICES:
+  MDC armor: 100 credits per missing MDC point (minimum 200).
+  SDC armor:  10 credits per missing SDC point (minimum 50).
+  Ruined armor is missing its whole capacity.
+
+  Armor already at full capacity needs no work and costs nothing.
+  Items that are not MDC or SDC rated armor cannot be repaired.
+
+  Say 'repair' near Griz to hear his prices.
+
+  Griz does not recharge armor talismans. A talisman is recharged by its
+  bearer with 'activate talisman' (20 PPE).
+
+SEE ALSO: armor, eq, examine

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Studio - AetherMUD members</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <nav class="site">
+    <a href="index.html">Members</a>
+    <a href="play.html">Playing</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="downloads.html">Downloads</a>
+    <a href="staff.html">Staff</a>
+    <a href="building.html">Building</a>
+    <a href="studio.html" aria-current="page">Studio</a>
+  </nav>
+  <h1>AetherMUD Studio</h1>
+  <p>Studio is the staff desktop app for Windows, Mac and Linux (version 2.0.1, on the
+  <a href="downloads.html">Downloads</a> page). It connects to the server over SSH with your own key. It never asks
+  for or stores your wizard password, and never types commands into the game for you.</p>
+
+  <h2 id="login">Logging in</h2>
+  <p>Type <code>studio login</code> in the game. You get a code that works for five minutes; paste it into Studio's
+  Staff tab. Studio then knows your rank, and My commands lists what your rank can do.</p>
+
+  <h2 id="tabs">What's in it</h2>
+  <ul>
+    <li><strong>Client</strong>: a simple MUD client. You log in at the game's own prompt.</li>
+    <li><strong>Files and Help</strong>: read the game's code and help pages, as far as your rank allows. /secure,
+    logs and player saves never show.</li>
+    <li><strong>Editor</strong>: write LPC with colors and line numbers. Saving makes a draft; the live game is not
+    touched. Compile check tests the draft in a private copy of the game, Diff shows your changes, Send for review
+    passes it to an admin.</li>
+    <li><strong>Staff</strong> (admins): everything waiting for a decision (skill, language and occupation grants,
+    domain resets, file changes). View file change shows what's different; then approve or reject.</li>
+    <li><strong>Area Editor</strong>: copy an area into a review project and edit its rooms. It only ever writes into
+    the review area, after you confirm.</li>
+  </ul>
+
+  <h2 id="write">Where you can write</h2>
+  <ul>
+    <li>Domain wizards: your own domain, except its adm/ folder.</li>
+    <li>Coding wizards: your own realm.</li>
+    <li>Admins: everything under /domains and /realms.</li>
+    <li>Roleplay wizards and apprentices: read only.</li>
+    <li>Nobody edits /secure, /std, /cmds, logs or player saves from Studio.</li>
+  </ul>
+
+  <h2 id="live">How a change goes live</h2>
+  <p>An approved grant is picked up in the game with <code>studio apply &lt;id&gt;</code>. An approved file goes live
+  when the owner applies it on the server (the old file is backed up first); then someone types the
+  <code>update</code> command Studio shows.</p>
+  <footer>AetherMUD members area. Please don't share these pages or files outside the team.</footer>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick Creation System - AetherMUD staff</title>
+  <meta name="description" content="AetherMUD building verbs.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <nav class="site">
+    <a href="staff.html">Staff guides</a>
+    <a href="admin.html">Admin</a>
+    <a href="domain.html">Domain</a>
+    <a href="coding.html">Coding</a>
+    <a href="qcs.html" aria-current="page">QCS</a>
+    <a href="roleplay.html">Roleplay</a>
+    <a href="apprentice.html">Apprentice</a>
+    <a href="studio.html">Studio</a>
+  </nav>
+  <p class="notice">Staff only. This page is not part of the public site.</p>
+
+  <h1>Quick Creation System</h1>
+  <p>Building verbs for rooms, NPCs, weapons and armor, for coding wizards holding the Staff of Creation. Work in your
+  realm first.</p>
+
+  <h2 id="verbs">Verbs</h2>
+  <pre>create room &lt;dir&gt; &lt;file&gt;
+create npc|weapon|armor &lt;file&gt;
+modify here &lt;property&gt; &lt;value&gt;
+modify &lt;filename&gt; &lt;property&gt; &lt;value&gt;
+add &lt;npcfile&gt; to here
+add &lt;npcfile&gt; to &lt;roomfile&gt;
+delete &lt;object&gt;
+about &lt;filename|here&gt;
+more &lt;filename|here&gt;</pre>
+  <ul>
+    <li><code>create room</code> writes a new room with an exit back to the room you stand in; in your own realm the exit
+    to the new room is added too.</li>
+    <li><code>modify</code> changes one property, for example light, indoors, level, hp or mdc.</li>
+    <li><code>add</code> makes a room spawn an NPC in its <code>reset()</code>; a room with its own <code>reset()</code> is
+    left for you to edit by hand.</li>
+    <li><code>delete</code> removes an object from the room you stand in, never a player.</li>
+    <li><code>about</code> and <code>more</code> show a file or the room you stand in.</li>
+  </ul>
+
+  <h2 id="where">Where files land</h2>
+  <pre>/realms/&lt;you&gt;/area/room/
+/realms/&lt;you&gt;/area/npc/
+/realms/&lt;you&gt;/area/weap/
+/realms/&lt;you&gt;/area/armor/</pre>
+
+  <h2 id="tips">Tips</h2>
+  <ul>
+    <li>Short lowercase file names with underscores.</li>
+    <li>Spawn NPCs from the room's <code>reset()</code> with <code>present()</code> guards.</li>
+    <li>Test with <code>clone</code> before content moves into a domain.</li>
+  </ul>
+
+  <footer>AetherMUD, a post-apocalyptic science-fantasy MUD. Runs on FluffOS with an LPC mudlib.</footer>
+</body>
+</html>

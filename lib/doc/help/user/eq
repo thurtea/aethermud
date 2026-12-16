@@ -1,0 +1,15 @@
+EQ: Show equipped items (also: equipment, worn)
+
+Syntax: eq
+
+DESCRIPTION:
+  Displays everything you are wearing and wielding, by slot:
+    Armor   body armor, with its current/maximum capacity, e.g.
+            [MDC 32/40], or [MDC 0/40] (broken) when ruined
+    Head, Eyes, Neck, Shirt, Back, Belt, Legs, Hands, Finger, Feet,
+    Shield, and the wielded weapons.
+  A slot holding more than one item (e.g. two rings) lists each one.
+
+  The capacity shown is the real current value, the same one combat uses.
+
+SEE ALSO: worn, armor, repair, inventory, score

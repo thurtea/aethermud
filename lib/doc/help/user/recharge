@@ -1,0 +1,21 @@
+RECHARGE: Have an arms dealer recharge your e-clips
+
+Syntax: recharge <clip>
+        recharge all
+
+DESCRIPTION:
+  Griz, at the weapons shop in Praxis, recharges e-clips on his bench
+  charger. You pay for each shot restored, so a half-empty clip costs half
+  as much as an empty one. "recharge all" charges every e-clip you carry,
+  and costs the total for all of them. If you do not have enough credits,
+  nothing is charged and nothing changes.
+
+  Only clips you carry directly are recharged; take clips out of packs
+  first. Weapons are not recharged directly: reload them from a clip.
+  Ask Griz about "recharge" for the current price per shot.
+
+EXAMPLES:
+  recharge standard e-clip
+  recharge all
+
+SEE ALSO: reload, unload, buy

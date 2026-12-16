@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - AetherMUD staff</title>
+  <meta name="description" content="AetherMUD admin guide.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <nav class="site">
+    <a href="staff.html">Staff guides</a>
+    <a href="admin.html" aria-current="page">Admin</a>
+    <a href="domain.html">Domain</a>
+    <a href="coding.html">Coding</a>
+    <a href="qcs.html">QCS</a>
+    <a href="roleplay.html">Roleplay</a>
+    <a href="apprentice.html">Apprentice</a>
+    <a href="studio.html">Studio</a>
+  </nav>
+  <p class="notice">Staff only. This page is not part of the public site.</p>
+
+  <h1>Admin</h1>
+  <p>Position: arch or head arch. Role tag: admin.</p>
+
+  <h2 id="tools">Tools</h2>
+  <ul>
+    <li>Staff of Demotion: promote and demote.</li>
+    <li>Staff of Dominion (<code>dominate</code>): everything a domain wizard has, including apprentice submissions and vendor
+    stalls (option 11; only an admin may manage another player's stall).</li>
+    <li>Staff of Creation: create, modify, add, delete, about, more, clone, purge and review.</li>
+    <li>RP Skill Tool and Tattoo Gun.</li>
+  </ul>
+
+  <h2 id="promotion">Promotion</h2>
+  <pre>makewiz &lt;player&gt;
+setrole &lt;player&gt; admin|domain|coding|rp</pre>
+  <p><code>makewiz</code> turns a player into an apprentice and hands them a kit. Once their track task is marked ready,
+  <code>setrole</code> gives them their permanent role. Every promotion shows up on the <code>[WIZ]</code> line.</p>
+
+  <h2 id="changes">Changes to the live game</h2>
+  <p>Staff write changes in Studio's Editor. They stay drafts until someone sends them for review, and Studio
+  compile-checks them in a private copy of the game first, so a typo can't take the game down. As an admin, you review them on Studio's Staff tab: View file change shows exactly what's different, then approve
+  or reject. The owner puts approved files live from the server (the old version is backed up), and someone runs the
+  <code>update</code> command Studio shows. Changes to /std or /secure need a full restart, which the owner does once
+  everyone has logged out. Either way, glance at the error log afterwards. See
+  <a href="studio.html">AetherMUD Studio</a>.</p>
+
+  <footer>AetherMUD, a post-apocalyptic science-fantasy MUD. Runs on FluffOS with an LPC mudlib.</footer>
+</body>
+</html>

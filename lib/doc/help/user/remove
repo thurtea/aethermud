@@ -1,0 +1,11 @@
+REMOVE
+
+Syntax: remove <armor or item>
+
+Takes off worn armor, clothing or an accessory.
+
+Removing and re-wearing armor does not restore its capacity. Damaged or
+ruined armor stays that way until repaired. See 'help armor' and
+'help repair'.
+
+SEE ALSO: wear, eq, unwield, armor

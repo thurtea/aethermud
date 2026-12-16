@@ -1,0 +1,78 @@
+/* AetherMUD members pages. Copy of the site styles (www/main.css); keep paths relative.
+   Dark theme taken from the title picture: near-black night forest, misty blue light,
+   moss green, and the glowing white title lettering. */
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  color-scheme: dark;
+  --bg: #05080c;          /* forest floor */
+  --fog: #153c58;         /* blue mist between the trees */
+  --surface: #0d1820;     /* panels and code blocks */
+  --border: #1f3442;
+  --text: #d6e1e6;
+  --heading: #f3f7f9;     /* the glowing title */
+  --muted: #8fa4ae;
+  --link: #8fc6dc;
+  --link-hover: #c4e4f0;
+  --moss: #7f9c4f;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  max-width: 42rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image: radial-gradient(ellipse 90% 45% at 50% 0%, rgba(21, 60, 88, 0.55), rgba(5, 8, 12, 0) 70%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+h1 { font-size: 1.75rem; font-weight: normal; letter-spacing: 0.02em; margin: 1rem 0 0.25rem; color: var(--heading);
+     text-shadow: 0 0 12px rgba(190, 225, 240, 0.35); }
+.home h1 { font-size: 2rem; letter-spacing: 0.04em; }
+h2 { font-size: 1.15rem; font-weight: normal; margin-top: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.2rem;
+     color: var(--heading); }
+h3 { font-size: 1rem; font-weight: normal; margin-top: 1.25rem; color: var(--muted); }
+strong { color: var(--heading); font-weight: normal; }
+
+a { color: var(--link); }
+a:hover, a:focus { color: var(--link-hover); }
+p, li { color: var(--text); }
+ol, ul { padding-left: 1.2rem; }
+li { margin: 0.25rem 0; }
+li::marker { color: var(--moss); }
+
+nav.site { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0 0 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+nav.site a { text-decoration: none; }
+nav.site a:hover, nav.site a:focus { text-decoration: underline; }
+nav.site a[aria-current="page"] { color: var(--heading); }
+
+code, pre { font-family: Consolas, "Courier New", monospace; font-size: 0.92rem; }
+code { color: var(--link-hover); }
+pre { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 0.75rem 1rem; overflow-x: auto; white-space: pre; }
+pre code { color: inherit; }
+
+.meta { color: var(--muted); font-size: 0.95rem; }
+.notice { background: var(--surface); border-left: 3px solid var(--moss); padding: 0.5rem 1rem; }
+
+.hero { margin: 1rem 0 1.5rem; }
+.hero img { display: block; width: 100%; height: auto; max-height: 28rem; object-fit: cover; object-position: center 30%;
+            border: 1px solid var(--border); box-shadow: 0 0 24px rgba(21, 60, 88, 0.45); }
+
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--border); }
+th { font-weight: normal; color: var(--muted); }
+
+footer { margin-top: 3rem; padding-top: 0.5rem; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--muted); }
+
+@media (max-width: 30rem) {
+  body { margin: 1rem auto; }
+  h1, .home h1 { font-size: 1.5rem; }
+  table, thead, tbody, tr, th, td { display: block; }
+  thead { display: none; }
+  td { border-bottom: none; padding: 0.15rem 0; }
+  tr { border-bottom: 1px solid var(--border); padding: 0.4rem 0; }
+}

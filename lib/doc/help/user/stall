@@ -1,0 +1,30 @@
+STALL: Player-run vendor stalls
+
+Syntax (buyers):  list
+                  buy <item>
+                  buy <number> <item>
+
+Syntax (owners):  stall info
+                  stall stock <item> <price>
+                  stall unstock <item> [number]
+                  stall price <item> <price>
+                  stall open | stall close
+                  stall deposit <credits> | stall withdraw <credits>
+                  stall log
+
+DESCRIPTION:
+  A vendor stall sells goods for credits. 'list' shows what is for sale,
+  the quantity and the price of each item. 'buy' purchases an item; you
+  are only charged if you can carry it.
+
+  A stall owner stocks items from their own inventory. 'stall stock' puts
+  one unit on sale at the price you give; repeat it for more units. Only
+  unmodified equipment can be stocked. Money from sales is held in the
+  stall's balance until you 'stall withdraw' it. Closed stalls cannot be
+  shopped at.
+
+  You cannot buy from your own stall. Every owner action is logged.
+
+Staff create stalls and assign owners with the Staff of Dominion (dominate, option 11).
+
+SEE ALSO: credits, trade, give

@@ -1,0 +1,29 @@
+THROW: Throw a grenade
+
+Syntax: throw <grenade> at <target>
+        throw smoke
+
+DESCRIPTION:
+  A grenade blast fills the room. The target takes the full damage and
+  everyone else in the room that you could attack takes half. You are never
+  hurt by your own grenade. A blast cannot be parried or dodged. Grenades
+  cannot be thrown where fighting is not allowed. In combat a throw takes
+  one attack.
+
+  Fragmentation grenade      2D6 M.D.
+  High explosive grenade     3D6 M.D.
+  Plasma grenade             5D6 M.D.
+
+  A smoke grenade needs no target. It fills the room with smoke for about a
+  minute (four melees). Anyone firing a ranged weapon in the smoke is -5 to
+  strike. Another smoke grenade in the same room makes the smoke last a
+  minute from then.
+
+  Griz in the Praxis weapons shop sells grenades.
+
+EXAMPLES:
+  throw frag at brodkil
+  throw plasma grenade at brodkil
+  throw smoke
+
+SEE ALSO: shoot, kill, wield

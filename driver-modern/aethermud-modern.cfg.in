@@ -1,0 +1,79 @@
+# AetherMUD modern FluffOS runtime config, pinned to live 2.9 behavior.
+# Driver: v2025.1205.0 + docs/driver-options.patch (moddriver-20261125).
+# Template: the harness fills in the mudlib path and the port.
+# Staging only; production keeps nightmare3_fluffos_v2/bin/mudos.cfg.
+# Values: live mudos.cfg where it sets them, else 2.9 local_options.
+# Lines marked DIFFERS cannot match 2.9 exactly.
+# Keep every line under 100 characters (the parser stops at long lines).
+name : AetherMUD
+external_port_1 : telnet @PORT@
+mudlib directory : @MUDLIB@
+log directory : /log
+include directories : /secure/include:/include
+master file : /secure/daemon/master
+simulated efun file : /secure/SimulEfun/SimulEfun
+debug log file : runtime
+global include file : <global.h>
+default fail message : What?
+default error message : What?
+time to clean up : 1200
+time to swap : 0
+time to reset : 1800
+maximum bits in a bitfield : 1200
+# DIFFERS: modern minimum 64 (2.9 live: 30). More permissive only.
+maximum local variables : 64
+maximum evaluation cost : 1000000
+maximum array size : 15000
+maximum buffer size : 400000
+maximum mapping size : 15000
+inherit chain size : 30
+maximum string length : 200000
+maximum read file size : 200000
+maximum byte transfer : 10000
+hash table size : 7001
+object table size : 1501
+maximum users : 40
+evaluator stack size : 1000
+maximum call depth : 30
+# DIFFERS: modern minimum 256 (2.9 live: 100). Hash size only.
+living hash table size : 256
+gametick msec : 1000
+heartbeat interval msec : 1000
+# 2.9: SANE_EXPLODE_STRING and REVERSIBLE_EXPLODE_STRING undefined.
+sane explode string : 0
+reversible explode string : 0
+sane sorting : 0
+warn tab : 1
+wombles : 0
+call other type check : 0
+call other warn : 0
+mudlib error handler : 1
+no resets : 0
+lazy resets : 0
+# 2.9 has no reset randomization.
+randomized resets : 0
+no ansi : 1
+strip before process input : 1
+this_player in call_out : 1
+trace : 0
+trace code : 0
+interactive catch tell : 1
+receive snoop : 1
+snoop shadowed : 0
+reverse defer : 0
+has console : 0
+noninteractive stderr write : 1
+trap crashes : 1
+old type behavior : 0
+old range behavior : 0
+warn old range behavior : 0
+suppress argument warnings : 1
+enable_commands call init : 1
+sprintf add_justified ignore ANSI colors : 0
+# 2.9 negotiates none of these telnet protocols.
+enable mxp : 0
+enable gmcp : 0
+enable zmp : 0
+enable mssp : 0
+enable msp : 0
+enable msdp : 0

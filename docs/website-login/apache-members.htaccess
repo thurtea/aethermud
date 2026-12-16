@@ -1,0 +1,22 @@
+# AetherMUD members area for Apache 2.4: copy to the web folder as members/.htaccess.
+# The password file lives outside the web folder: /etc/apache2/aethermud.htpasswd (see htpasswd.md;
+# on Fedora/RHEL-style servers use /etc/httpd/aethermud.htpasswd and change the line below to match).
+Options -Indexes
+
+# Apache asks for the login before the HTTPS redirect in the main .htaccess runs, so over plain HTTP the members
+# area is simply refused (403) and no password is ever sent unencrypted. Over HTTPS it asks for the login.
+<If "%{HTTPS} == 'on'">
+    AuthType Basic
+    AuthName "AetherMUD members"
+    AuthBasicProvider file
+    AuthUserFile /etc/apache2/aethermud.htpasswd
+    Require valid-user
+</If>
+<Else>
+    Require all denied
+</Else>
+
+<IfModule mod_headers.c>
+    Header always set X-Robots-Tag "noindex, nofollow"
+    Header always set Cache-Control "private"
+</IfModule>

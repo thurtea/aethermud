@@ -1,0 +1,15 @@
+Help
+====
+
+Syntax:
+  help              all help topics, grouped by section
+  help <topic>      one topic
+
+Examples:
+  help score
+  help vagabond
+
+Topic names may use spaces, hyphens or underscores. If a topic is not
+found, help suggests topic names that are close to what you typed.
+
+Staff may also use: help staff, help wizard, help creator, help admin.

@@ -1,0 +1,32 @@
+CLAN: Secretive organizations of Rifts Earth
+
+Syntax: clan
+        clan <name>
+        clan join <name>
+        clan leave
+
+DESCRIPTION:
+  Clans are powerful, secretive organizations operating on Rifts Earth.
+  They do not advertise themselves. You learn of one in play, never from
+  this page. Joining a clan may change your OCC, grant special abilities,
+  or unlock tattoo slots unavailable to ordinary characters. A clan may
+  turn away anyone it judges unsuited.
+
+COMMANDS:
+  clan
+      Displays your current clan membership.
+
+  clan <name>   (same as: clan join <name>)
+      Attempts to join a clan whose name you know, after character
+      creation is finished.
+
+  clan leave
+      Clears your clan membership. It does not change your OCC, and
+      re-joining a clan does not grant a second starting kit.
+
+NOTES:
+  - You may only belong to one clan.
+  - Clan joining may alter your OCC, skills, and tattoo slots.
+  - Some clans are only available to certain races.
+
+SEE ALSO: sunaj assassin, tattoo, touch, equipment

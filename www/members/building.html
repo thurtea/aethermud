@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Building - AetherMUD members</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <nav class="site">
+    <a href="index.html">Members</a>
+    <a href="play.html">Playing</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="downloads.html">Downloads</a>
+    <a href="staff.html">Staff</a>
+    <a href="building.html" aria-current="page">Building</a>
+    <a href="studio.html">Studio</a>
+  </nav>
+  <h1>Building</h1>
+  <p>The building commands come with the Staff of Creation (coding wizards and admins). Work in your realm first.</p>
+
+  <h2 id="commands">Commands</h2>
+  <pre>create room &lt;dir&gt; &lt;file&gt;
+create npc|weapon|armor &lt;file&gt;
+modify here &lt;property&gt; &lt;value&gt;
+modify &lt;file&gt; &lt;property&gt; &lt;value&gt;
+add &lt;npcfile&gt; to here
+add &lt;npcfile&gt; to &lt;roomfile&gt;
+delete &lt;object&gt;
+about &lt;file|here&gt;
+more &lt;file|here&gt;</pre>
+  <ul>
+    <li><code>create room</code> makes a room with an exit back to where you stand (in your realm, the exit there too).</li>
+    <li><code>modify</code> changes one thing, such as light, indoors, level, hp or mdc.</li>
+    <li><code>add</code> makes a room bring in an NPC when it resets. A room with its own reset() you edit by hand.</li>
+    <li><code>delete</code> removes an object from your room, never a player.</li>
+    <li><code>about</code> and <code>more</code> show a file or your room.</li>
+  </ul>
+
+  <h2 id="realm">Where files go</h2>
+  <pre>/realms/&lt;you&gt;/area/room/
+/realms/&lt;you&gt;/area/npc/
+/realms/&lt;you&gt;/area/weap/
+/realms/&lt;you&gt;/area/armor/</pre>
+
+  <h2 id="code">Writing code by hand</h2>
+  <ul>
+    <li>Rooms inherit <code>ROOM</code> (rooms.h). Bring in NPCs and items in <code>reset()</code> with
+    <code>present()</code> checks, and don't describe them in the room text.</li>
+    <li>NPCs inherit <code>/std/rifts_npc</code>. Mega-Damage creatures set the property <code>mdc_creature</code> and
+    the MDC and max_MDC stats.</li>
+    <li>Weapons inherit <code>/std/weapon</code>, armor <code>/std/armour</code>. Containers use
+    <code>set_max_encumbrance()</code>.</li>
+    <li>Short lowercase file names with underscores. Test with <code>clone</code> before anything moves into a
+    domain.</li>
+    <li>Need stats for a new NPC or item? Copy them from something that exists and get an admin's approval.</li>
+  </ul>
+  <footer>AetherMUD members area. Please don't share these pages or files outside the team.</footer>
+</body>
+</html>

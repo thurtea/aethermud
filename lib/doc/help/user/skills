@@ -1,0 +1,18 @@
+SKILLS: The skills you have
+
+Syntax: skills
+        skills <category>
+
+DESCRIPTION:
+  skills lists every skill you know, grouped by category, with its
+  percentage (* = mastered at 98% or more; held = a bonus skill with no
+  percentage), and your languages.
+
+  skills <category> lists every skill in one category, with your percentage,
+  'held', or '-' for the ones you do not know.
+
+  pskills shows the primary skills of your skill list and sskills what you
+  can pick from it. To ask for a skill, use skillrequest (characters with an
+  O.C.C.) or tell a wizard who is online.
+
+SEE ALSO: pskills, sskills, skillrequest, tell, occs, score

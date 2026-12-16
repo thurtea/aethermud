@@ -1,0 +1,140 @@
+monitors: PxRect { X = 0, Y = 0, W = 640, H = 480, Right = 640, Bottom = 480 } scale 1
+placement: startup: small display: minimum size reduced to fit (monitor 1 of 1, 640x480 at 0,0); window at 0, 0 size 640, 480
+FAIL S01 a saved position far off-screen is restored onto a monitor :: startup: small display: minimum size reduced to fit (monitor 1 of 1, 640x480 at 0,0)
+PASS S02 Studio opens on Tasks; one menu bar above the tabs (Tasks, Area Editor, Advanced, Client, Staff); no toolbar or status band (1.8.6) :: Tasks,Area Editor,Advanced,Client,Staff
+PASS S03 a failed connection says 'Could not connect to Fedora.', shows the error and offers Retry and Connection Settings on the page :: Connection settings are incomplete: Host: enter a host name or IP address.
+PASS S04 Connection Settings opens the existing settings (host, user, port, project directory)
+PASS S19 the connection line, banner, error, state and window title never show the endpoint; the line says 'Not connected' (IP host) or the alias name :: Not connected | Connection settings are incomplete: Host: enter a host name or IP address.
+PASS S20 Connection Settings masks an address Host by default and Show address reveals the real, unchanged value; a host name is shown unmasked (1.8.4) :: host is address False, masked False, shown False
+PASS S21 closing the settings hides the address again; nothing was saved or changed by showing it
+PASS S22 the Advanced connection settings are masked too, and collapsing them hides a revealed address :: True True False
+PASS S05 the current batch is listed by plain name, each with a status, one sentence and Run This; Run All and Stop After Current at the top :: 2 cards, Not run
+PASS S06 at 900x600 the main actions are fully visible without scrolling
+PASS S07 at 1024x640 the main actions are fully visible without scrolling
+PASS S08 Run This starts exactly that test once (a second press starts nothing); it shows Running with elapsed time :: fixes | Running: Help, skills and meditation.  1:15 elapsed (usually about 25 min).
+PASS S09 a passed test shows Passed and View Result; the footer names the Fedora folder it was uploaded to (1.8.3) :: Passed | Uploaded to Fedora: /home/thurtea/servers/aethermud/test-reports/queues/q/rev-01
+PASS S10 Run All skips the passed test and runs the other; a failure shows Failed with Run Again :: fixes,integ-lives Failed
+PASS S11 View Result of a failure shows the failed checks first, the comparison kept separate, and the raw log collapsed under Details
+PASS S26 each failure is its own block: heading 'FAIL [mode] check', the detail as read-only monospace lines (not one wrapped line), Copy copies exactly that block; there is no Copy All Failures (1.8.3) :: expected 1
+got 0 | FAIL [candidate] C04 check 4
+
+expected 1
+got 0
+
+PASS S24 Stop Now is at the top next to Stop After Current and is disabled while nothing runs :: False
+PASS S25 Stop Now asks first, cancels exactly the running run once, and the card shows Stopped with Run Again; nothing else starts :: True | Stop the running task now? | Combined lives persistence is stopped at once on Fedora. It will have no result and shows as Stopped. Nothing else in this Run All starts. Run Again later starts it from the beginning. | Stop Now | 1 | Stopped | fixes,integ-lives,integ-lives
+PASS S12 Advanced holds the suite catalog with history and the 0.8 sandbox editor (the Review Bundle tab was removed in 1.8.3)
+PASS E01 a hand-written room is shown read-only: its fields are disabled and the reason is shown :: Read-only: Hand-written room (no Studio marker): opened read-only and never rewritten.
+PASS E02 without the sandbox root, Publish is disabled and Provision Sandbox Root is offered
+PASS E03 Add Room places new rooms; south with reverse adds yard north; up to an off-floor path and a custom exit are one-way :: south, up, climb | yard: north
+PASS E04 a read-only room cannot get exits from the editor
+PASS E05 an invalid custom exit name is refused with the reason :: Exit name 'climb rope' is not allowed.
+PASS E06 unsaved changes enable Save and disable Check and Publish
+PASS S23 the Area Editor tab opens the grid editor (Export to Fedora into /domains/review)
+PASS L01 logged out, area copy stays locked
+PASS L02 a bad code stays on the login card and opens no window (1.8.6)
+PASS L03 a roleplay wizard sees the rank and the grant form, not area copy :: Logged in as qrp (roleplay wizard)
+PASS L04 a domain wizard sees domain reset and not the grant form or area copy :: Logged in as qdom (domain wizard)
+PASS L05 a coding wizard gets area copy and no request form :: Logged in as qcode (coding wizard)
+PASS L06 an admin wizard gets the grant form, domain reset, review and area copy :: Logged in as qadmin (admin wizard)
+PASS L07 approval keeps the in-game apply command and request id visible after refreshing the review list :: studio apply 0123456789abcdef | Approved 0123456789abcdef. The character types the command below in game.
+PASS L08 an apprentice sees their rank without request tools or area copy :: Logged in as qapprentice (apprentice)
+PASS L13 the Staff tab stays visible while logged out, and after login is named by the game's rank and shows only that rank's operations (1.8.6) :: out True True True True
+PASS L14 an admin wizard's tab shows requests, domain reset, review and areas (1.8.0)
+PASS L15 a request goes through the staff channel with the session token and gives the in-game command 'studio apply <id>' (1.8.0) :: studio apply r0011aa
+PASS L16 Put in Client input shows the Client tab with the command typed in the input line, NOT sent (1.8.0) :: studio apply r0011aa sent 0
+PASS L17 an operation the server did not list for this rank is refused in Studio and never sent (1.8.0) :: That operation is not open for this rank.
+PASS L19 My commands shows what the server listed for the rank: the tools and each command folder with its commands (1.8.5, simulated staff channel) :: Tools the game gives this rank: rp_skill_tool, tattoo_gun
+
+/cmds/hm (2)
+  title marry
+
+2 commands. Source: std/living.c init_path
+PASS L20 a refused command reference says so and shows nothing invented (1.8.5, simulated staff channel) :: The server refused: no session
+PASS L18 logging out returns to the login card on the Staff tab; the last command is cleared and no window opens (1.8.6) :: Staff
+PASS L09 logging out clears the rank and hides the request tools :: Not logged in.
+PASS L10 Staff > Log In shows the Staff tab and focuses the code field; no second window opens (1.8.6) :: focused True
+PASS L11 game without studiostaff: the login card says it is not installed and Log in is disabled (1.6.3) :: This game does not have the Studio staff login yet: the studiostaff batch is not installed, so 'studio login' answers What? in the game. Ask the owner to run scripts/apply-studiostaff-20261126.sh.
+PASS L12 game with studiostaff: the usual instruction and Log in enabled (1.6.3) :: In the Client tab, type studio login.
+PASS L21 Get code does nothing while the Client tab is disconnected (1.8.6)
+PASS L22 Get code sends studio login on the connected Client tab and fills the code, which is not written to disk (1.8.6) :: sent 14 box ZZZZZ-99999
+PASS R01 a crash writes crash\crash-*.txt with the source, the exception and the session log lines (1.6.3) :: /home/thurtea/.config/AetherMUDStudio/crash/crash-20261201-211610-774.txt
+PASS R02 the notice sends the redacted report to Fedora and says where it was saved (1.6.3) :: Saved on Fedora: AetherMUDStudio/staging/crash/selftest.txt
+PASS R03 the session log records actions and never the one-time code used above (1.6.3) :: /home/thurtea/.config/AetherMUDStudio/logs/studio-20261201.log
+PASS X01 the Client tab shows the client: Courier New 13, wrap 100, scrollback 100000 (1.7.0) :: Courier New
+PASS X02 no-echo from the game masks the input; the typed password is sent but never shown, kept in history or logged (1.7.0) :: masked True; shown 48 chars
+PASS X03 echo back on: the input is plain again, the typed line is echoed and kept in history (1.7.0) :: studio login
+Studio code: ZZZZZ-99999
+Password: look
+PASS X04 the game's ANSI colors reach the display (bold green exits) (1.7.0) :: 2/True
+PASS X05 the login screen shows one row per game line, rows at most 16 px apart, and the name prompt as the last line (1.7.1) :: rows 20 of 20; last 'What name do you wish? '; row height max 15
+PASS X06 Font and Size on the Client tab redraw every row (Consolas 20, row height 23) and the input; saved with host and port only (1.8.0) :: 24 rows; sizes 20; heights max 23; {"Host":"","Port":1122,"FontName":"Consolas","FontSize":20}
+PASS X07 choosing Courier New 13 again restores the 1.7.1 look (row height 15) (1.8.0)
+PASS H01 Client tab: an IP game host is masked by default with Show address beside it, and no visible text on the tab carries it (1.8.4) :: char 9679 reveal False button True
+PASS H02 a click on Show address reveals the real, unchanged IP; a click on Hide address masks it again (1.8.4) :: True True
+PASS H03 leaving the Client tab hides a revealed address again (1.8.4)
+PASS H04 showing and hiding the address changes no stored setting (client.json byte for byte) (1.8.4)
+PASS H05 a host name (aethermud.com) is shown as typed, unmasked, with no Show address button (1.8.4)
+PASS H06 an IP is masked from its first digits while typed; a short alias (fedora) is not (1.8.4)
+PASS H07 a real failed connection to an IP (closed loopback port) gives the reason without the address (1.8.4) :: Could not connect: Connection refused
+PASS U01 with no area open the page shows Create an Area (name, ID, destination, Create Area) and secondary Open Draft and Copy from Sandbox; the editor is hidden :: Create Area is not available yet: Type a name for the area.
+PASS U02 the ID is suggested from the name and editable; the destination preview follows it; an invalid ID disables Create Area with the reason inline :: the_old_mill | /domains/review/the_old_mill/ | Create Area is not available yet: The area ID must start with a lowercase letter and use only lowercase letters, digits and _ (up to 41 characters; town/upper style sub-folders are allowed).
+PASS U03 Create Area opens the grid at once with Paint Rooms selected and the hint 'Click or drag on the grid to create rooms'; the draft is saved in the existing format :: Click or drag on the grid to create rooms (Paint Rooms is selected).
+PASS U04 a click and a three-cell drag create four rooms (one undo step for the drag); adjacent rooms get no exit by themselves :: 4 1
+PASS U05 hints follow the work: a selected unfinished room says to describe it; with nothing selected, select a room or Connect; hints can be hidden and shown :: Describe room_2 in the panel on the right (short and long description, items, exits). | Select a room to describe it, or use Connect to link rooms. 8 item(s) still to finish (review summary).
+PASS U06 advanced authoring is unchanged: joined stroke, move keeps key and file name, one-way and two-way links, floors with up/down, custom and off-area exits
+PASS U07 Export with unfinished rooms is refused locally with the list; nothing is sent; no text is invented :: Not exported: 14 item(s) to finish first (see the review summary). Your draft is kept; Save Draft works any time.
+PASS U08 undo restores a typed field; items with aliases are edited; with every room finished the hint says Export to Fedora and names the review limits :: Ready: Export to Fedora. Review areas are not access-restricted; export only writes files, the test uses an isolated game.
+PASS U09 the first export offers Provision Review Root, then shows the destination, the files and the review limits before writing only /domains/review/mill/ :: Exported 7 file(s) to /domains/review/mill/. This is not approval and not promotion. Next: Test This Area. Revision 64e361db455f.
+PASS U10 after export the hint says the exported revision is not tested and points to Test This Area :: Exported revision 64e361db455f is not tested: press Test This Area.
+PASS U28 after export the Area Editor lists 'update /domains/review/mill/<room>' for each written room and a goto, and Put in Client input types the chosen line into the Client input, NOT sent (1.8.5) :: update /domains/review/mill/room_1 | update /domains/review/mill/room_2 | update /domains/review/mill/room_3 | update /domains/review/mill/room_4 | update /domains/review/mill/room_5 | update /domains/review/mill/room_6 | update /domains/review/mill/room_7 | goto /domains/review/mill/room_1 :: typed 'update /domains/review/mill/room_1', sent 0
+PASS U11 with another suite running nothing starts; the area page says so plainly and offers Run After It (no tab switch) :: Area test: Another test is running   revision 64e361db455f of /domains/review/mill | Another test is running (integ-death). Tests never run side by side. Press Run After It to test revision 64e361db455f when it finishes, or try later.
+PASS U12 while waiting, a newer export is never picked up: when the other suite ends, the check refuses because Fedora is no longer the requested revision; nothing starts :: Not started: the area on Fedora is no longer revision 64e361db455f (it changed after you asked). Nothing was tested; export and press Test This Area again.
+PASS U13 one click starts exactly one studio-review of the exported revision; further clicks start nothing; it shows Running with elapsed time on the area page :: Area test: Running (0 s)   revision 32b961eb9b36 of /domains/review/mill
+PASS U14 a failed result shows Failed, the failed check first, and View Report on the area page (no Copy for Assistant or Export Review Bundle since 1.8.3); the report is saved on Fedora :: Area test: Failed   revision 32b961eb9b36 of /domains/review/mill
+PASS U14b after a failure the hint says the test failed and what to do; no stale 'not tested' line is shown :: The test of revision 32b961eb9b36 failed (see below). Fix the rooms, export again, then Test This Area.
+PASS U15 View Report shows the runner's own report of this run, redacted (no private save paths) :: 117
+PASS U16 after a change the hint says the test applies to an older revision :: The last test applies to an older revision. Export to Fedora, then Test This Area.
+PASS U17 an external edit on Fedora is refused as a conflict; the hand edit stays :: Export refused: see the summary (conflicts are never overwritten).
+PASS U18 Delete Room lists the exits that lead to it and keeps the exported file on Fedora :: Delete room from the draft
+Delete room room_3 from this local draft?
+Its own exits (removed with it): west -> /domains/review/mill/room_2.
+Exits from other rooms of this draft that lead here (removed too): room_2 east.
+Exits written in rooms outside this draft (other areas, hand-written files) are never changed by Studio; any that lead here would point at a missing room.
+The exported file /domains/review/mill/room_3.c stays on Fedora: Studio never deletes server files.
+PASS U19 Close Area returns to the start screen; Copy from Sandbox makes a new draft and leaves the sandbox files unchanged :: Copied 1 room(s) from /domains/sandbox/oldyard into the new draft yard_copy. The sandbox was not changed.
+PASS U20 the editor has no publish or promote action and does not advertise quests or campaigns as available
+PASS U21 at 900x600 the area actions, tools, hint, undo and redo are visible and the map keeps at least 150 px ::  map 182 px
+PASS U22 at 900x600 the start screen's Create Area is reachable
+PASS U23 Copy Existing Area copies a hand-written area into a new draft (saved as .area2.json): each copy keeps its code; short is editable; a room with conditional exits keeps its exits locked; properties stay locked; exits between copies point at the copies; the originals are unchanged :: Copied 2 room(s) from /domains/Old/areas into the new draft old_copy; 0 read-only. The originals were not changed. | Copied from /domains/Old/areas/hall. Studio writes only short, long, exits, items, smell, listen and search; everything else is kept exactly as written (in create(): random(); #include <std.h>).
+Exits kept as written: set_exits() is conditional or part of an expression. | Copied from /domains/Old/areas/gate. Studio writes only short, long, exits, items, smell, listen and search; everything else is kept exactly as written (reset() (1 clone_object call(s)); in create(): set_property(); #include <std.h>; #define NPC "/domains/Old/npcs/").
+PASS U24 a copy's smell is shown and editable in the inspector, search text can be added, properties stay locked; the draft holds the new texts and the copy still generates with its reset() spawn :: 'Rust.' True True 'Rust and rain.' 'Nothing behind the gate.'
+PASS M01 a menu bar with File, Edit, View, Staff and Help holds the listed commands, with shortcuts shown :: New Area|Copy Existing Area...|Open Draft|Import Draft...|Generate Floor from Template...|Save Draft|Export to Fedora...|Close Area|Exit / Undo|Redo|Find Room...|Delete Room... / Reset View|Zoom In|Zoom Out|Floor Up|Floor Down|Hide Hints|Tasks|Area Editor|Advanced|Client / Log In...|Staff Tools...|Log Out / Quick Guide|Keyboard Shortcuts|Connection and Review Root...|About AetherMUD Studio
+PASS M02 with an area open each menu item is enabled exactly when its toolbar or inspector button is :: mismatch: 
+PASS M03 Edit > Undo is enabled after a change and undoes it the way the Undo button does :: True 'A gate.
+' Undone.
+PASS M04 Ctrl+S saves the draft (the Save Draft button's message) :: Draft saved on this computer (/tmp/ams-area-selftest-3783db4e/drafts/old_copy.area2.json). Unfinished rooms are fine in a draft.
+PASS M05 View > Reset View restores zoom 100% and brings every drawn room into view; the draft, its saved state and the floor are unchanged :: zoom 1, offset 0, 25, viewport 844, 394, 2 room box(es), floor 0/0
+PASS M06 Ctrl+0 and the Reset View toolbar button do the same :: zoom 1
+PASS M07 Ctrl++ / Ctrl+- zoom like + and -, Ctrl+PgUp / Ctrl+PgDn change the floor like Floor + and Floor - :: 1.25 1 1 0
+PASS M08 View > Hide Hints and Ctrl+H toggle the hint line (the menu names the current action) :: False True Show _Hints
+PASS M09 View and Ctrl+1/2/3 switch between Tasks, Area Editor and Advanced through the tabs :: Ready Advanced Area
+PASS M10 Ctrl+W closes the area like Close Area; with no area open the area commands are disabled; New Area, Copy Existing Area and Open Draft stay available :: still enabled: ; drafts mill,old_copy,yard_copy
+PASS M11 a shortcut for a disabled command does nothing (Ctrl+S with no area open) :: View reset: zoom 100%, centred on 2 room(s) of floor 0. The draft and the floor are unchanged.
+PASS M12 File > Open Draft > name opens that local draft through the Open Draft button :: Opened the local draft old_copy: 2 room(s).
+PASS M13 File > New Area (Ctrl+N) closes the open area like Close Area and puts the cursor in the Area name box :: Opened the local draft old_copy: 2 room(s).
+PASS M14 Help shows the quick guide, the version, and the connection and review-root status without the Fedora address when it is an IP (1.8.4) :: Connection: Not connected | Last error: Connection settings are incomplete: Host: enter a host name or IP address. |  | Review root /domains/review: exists (Fedora, Copy Existing Area, 17:16:26).
+PASS M15 the window carries the Studio icon (built from Assets/studio-icon.svg)
+PASS M16 the inspector exit list has no height cap and is labelled Exits (N) with the room's exit count :: Exits (2) | Examinable items (descriptive details only) (0) | max Infinity
+PASS M17 Edit > Find Room (Ctrl+F) focuses the search box; Enter selects a matching room by ID or short (case-insensitive), again cycles matches; no match says so; the draft is unchanged :: True hall hall gate | No room ID or short description contains 'no such room zz'.
+PASS M18 Help > Keyboard Shortcuts lists every shortcut from the command table :: Ctrl+N                      New Area | Ctrl+Shift+O                Copy Existing Area... | Ctrl+S                      Save Draft | Ctrl+E                      Export to Fedora... | Ctrl+W                      Close Area | Ctrl+Q                      Exit | Ctrl+Z                      Undo | Ctrl+Y or Ctrl+Shift+Z      Redo | Ctrl+F                      Find Room... | Ctrl+Delete                 Delete Room... | Ctrl+0 or Ctrl+NumPad0      Reset View | Ctrl++ or Ctrl+Add          Zoom In | Ctrl+- or Ctrl+Subtract     Zoom Out | Ctrl+PgUp                   Floor Up | Ctrl+PgDn                   Floor Down | Ctrl+H                      Hide Hints | Ctrl+1                      Tasks | Ctrl+2                      Area Editor | Ctrl+3                      Advanced | Ctrl+D4                     Client | F1                          Quick Guide
+PASS M19 page buttons name their shortcut in the tooltip
+PASS M20 the last opened draft is remembered in layout.json and preselected on the start page :: 'old_copy' 'old_copy'
+PASS U25 File > Generate Floor makes castle/f002 (10 placeholder castle rooms) and refuses a second one; castle secret ways typed in the inspector become full paths; Import Draft opens a prepared draft, never overwrites one and refuses a file that is not a draft :: True True /domains/review/castle/f002/stair | A local draft named castle/f002 already exists; open it with Open Draft instead. | Imported castle/f009 (7 rooms) into your drafts. Nothing was sent to Fedora. | Not imported: a local draft named castle/f009 already exists. Nothing was changed. | Not imported: the file is not a Studio draft ('n' is an invalid start of a property name. Expected a '"'. Path: $ | LineNumber: 0 | BytePositionInLine: 2.).
+PASS U26 opening the Area Editor lists every domain and area folder (read only; review and sandbox roots left out); Copy Selected Area opens the copy dialog with that folder filled in and copies it into a new draft; the originals are unchanged :: domains/Old/areas;domains/Praxis | 2 domain(s), 2 area folder(s), 3 .c file(s). | True | old_listed | Copied 2 room(s) from /domains/Old/areas into the new draft old_listed; 0 read-only. The originals were not changed.
+PASS U27 no Copy for Assistant, Copy All Failures or Export Review Bundle button on the Tasks page or in the Area Editor; View Report and Export to Fedora stay; dialogs use the main window
+PASS S16 maximize then restore returns to normal bounds
+PASS S17 an oversize window is clamped back onto the monitor :: monitors changed: small display: minimum size reduced to fit; size clamped from 6000x4000 to 640x480 (monitor 1 of 1, 640x480 at 0,0)
+PASS S18 closing while maximized saves the normal bounds plus the maximized flag
+SUMMARY shell checks 116 / 117
+closing the window normally (Close)

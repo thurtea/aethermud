@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Character creation - AetherMUD</title>
+  <meta name="description" content="How to create a character in AetherMUD.">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <nav class="site">
+    <a href="index.html">Home</a>
+    <a href="chargen.html" aria-current="page">Character creation</a>
+    <a href="roadmap.html">Roadmap</a>
+  </nav>
+  <h1>Character creation</h1>
+  <p>When you make an account you'll be asked for a password and, optionally, an email address (only staff can see
+  it; just press Enter to skip). Then your first character starts in the creation room. Each step is a numbered list,
+  and you answer by typing the number. There's no confirmation screen, so choose with care, though <code>back</code>
+  will take you to the previous step where that's allowed.</p>
+
+  <h2 id="steps">Steps</h2>
+  <ol>
+    <li>Starting zone: 1 the Americas (Chi-Town), 2 Europe (New Camelot) or 3 Atlantis (Splynn).</li>
+    <li>Attributes: each one is rolled on 3d6. You get five rolls in all, and if you use them all you keep the last
+    one. Type 1 to roll; after that, 1 rolls again and 2 keeps what you've got.</li>
+    <li>Gender: 1 male or 2 female.</li>
+    <li>Race: pick one from the list. Your race adjusts the attributes you rolled, and you can't change it later.</li>
+    <li>Alignment: 1 to 7.</li>
+    <li>That's it: you get your starting gear and languages and step out into your starting zone.</li>
+  </ol>
+  <p>You don't pick an occupation (O.C.C.) here. If your race can have one, you get it in play: <code>occs</code> shows
+  the ones you qualify for, and you can ask a wizard for one with <code>tell</code>. (Players can only send tells to
+  staff.)</p>
+
+  <h2 id="races">Races at creation</h2>
+  <p>algor frost giant, atlantean, basilisk, bearman, bogie, brownie, burster, changeling, common faerie, common pixie, conservator, coyle, CS psi-stalker, dog boy, dwarf, elf, equinoid, fire dragon, frost pixie, gargoyle, goblin, great horned dragon, green wood faerie, gurgoyle, hawrk-duhk, hawrk-ka, human, ice dragon, jotan, kankoran, mind melter, mutant bear, mutant cat, mutant dog, mutant hawk, mutant rat, mutant wolf, night-elves faerie, nimro fire giant, ogre, orc, pogtal, rahu-man, ratling, secondary vampire, silver bells faerie, thunder lizard dragon, titan, tree sprite, troll, water sprite, werebear, weretiger, werewolf, wild psi-stalker, wild vampire.</p>
+  <p>Every race plays differently. Some are Mega-Damage beings that shrug off bullets, some are born with magic or
+  psionics, some can fly. In the game, <code>help &lt;race&gt;</code> tells you about any of them.</p>
+
+  <h2 id="alignments">Alignments</h2>
+  <ol>
+    <li>Principled: honest, law-abiding hero</li>
+    <li>Scrupulous: good, but bends rules for the greater good</li>
+    <li>Unprincipled: selfish but not evil, values freedom</li>
+    <li>Anarchist: no rules, but not necessarily cruel</li>
+    <li>Miscreant: self-serving, uses others without remorse</li>
+    <li>Aberrant: evil, but bound by a personal code of honor</li>
+    <li>Diabolic: pure evil, no remorse, no limits</li>
+  </ol>
+
+  <h2 id="example">Example</h2>
+  <pre>&gt; 1
+&gt; 1
+&gt; 1
+&gt; 2
+&gt; 2
+&gt; 27
+&gt; 2</pre>
+  <p>Which means: start in the Americas, roll, roll again, keep it, female, human (its number in the list),
+  Scrupulous.</p>
+
+  <h2 id="zones">Starting zones</h2>
+  <ul>
+    <li>The Americas: the gates of Chi-Town. The city only lets humans in, so most other races start out in the
+    refugee camps of the Burbs.</li>
+    <li>Europe: the gate of New Camelot.</li>
+    <li>Atlantis: Splynn.</li>
+  </ul>
+
+  <h2 id="notes">Notes</h2>
+  <p>If you get disconnected partway through, you'll pick up where you left off. Dog boys are an exception to the
+  no-occupation rule: they serve Chi-Town's army and start as soldiers, so they also choose their skills during
+  creation, first a skill group and then a skill from it (<code>back</code> goes back to the groups).</p>
+
+  <footer>AetherMUD, a post-apocalyptic science-fantasy MUD. Runs on FluffOS with an LPC mudlib.</footer>
+</body>
+</html>

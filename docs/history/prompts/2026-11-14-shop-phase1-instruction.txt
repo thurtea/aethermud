@@ -1,0 +1,95 @@
+Approved: proceed with a dedicated shop daemon design and implementation plan, but do not implement shop code yet.
+
+First, complete the Phase 1 regression baseline as far as possible without automated login.
+
+Create a concise Phase 1 baseline report that separates:
+1. Verified from source and current logs
+2. Verified from prior scripted evidence
+3. Requires manual in-game verification
+4. Confirmed defects
+5. Historical errors that are not current failures
+
+Do not treat old log entries as current failures merely because they exist in a log file. Use timestamps, current boot state, and reproducibility to classify them.
+
+For the manual verification checklist, make it concise and executable:
+- Exact commands to run
+- Expected output
+- What to record if it fails
+- Which test character or OCC is needed
+- Whether the check blocks shop implementation
+
+Focus the manual baseline on the systems that shops depend on:
+- Credits: query, add, spend, persistence
+- Inventory: add, remove, weight, containers
+- Object transfer between players and rooms
+- Save/reload persistence
+- Command registration and help integration
+- Permissions and ownership patterns
+- Existing shop/vendor inheritance and behavior
+- Existing trade command behavior
+
+Then produce a dedicated shop daemon design:
+
+1. Data model
+- Shop ID
+- Owner
+- Shop name/description
+- Location/stall binding
+- Inventory entries
+- Buy/sell prices
+- Owner credit balance or escrow
+- Transaction history
+- Permissions
+- Open/closed state
+- Persistence format and location
+
+2. Daemon responsibilities
+- Create shop
+- Load/save shop
+- Authorize owner
+- Stock/unstock items
+- Set prices
+- Process purchases
+- Process sales
+- Credit escrow
+- Transaction logging
+- Ownership transfer
+- Open/close shop
+
+3. Integration rules
+- Reuse the existing money/credit API.
+- Do not duplicate currency systems.
+- Reuse existing command registration, help, save, and object conventions.
+- Do not modify player save format unless absolutely necessary.
+- Do not modify the economy daemon or bank daemon unless there is a proven need.
+- Keep shop data separate from player save data unless the existing architecture requires otherwise.
+
+4. Security rules
+- Only the owner or authorized staff may change prices, stock, withdraw, or close.
+- Prevent negative balances.
+- Prevent self-dealing credit exploits.
+- Prevent inventory duplication.
+- Prevent unauthorized shop access.
+- Log every state-changing action.
+
+5. First implementation scope
+- One Praxis vendor stall.
+- One owner.
+- Regular credits only.
+- Buy and sell a small set of existing items.
+- Persistent inventory and credits.
+- Buy/list/price/stock/unstock/withdraw/deposit commands.
+- Help files.
+- Audit log.
+- Isolated runtime validation.
+- Manual admin playtest checklist.
+
+Do not implement:
+- Player housing
+- Multiple shop districts
+- Auctions
+- Black-market shop integration
+- Smuggler exchange services
+- Mercenary bases
+
+After presenting the design, wait for approval before creating shop LPC, daemons, commands, or rooms.

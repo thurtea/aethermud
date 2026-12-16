@@ -1,0 +1,383 @@
+RiftsMUD Memories and Reference Notes
+=====================================
+
+These notes combine personal recollections, ideas for possible future features,
+and text copied from an old RiftsMUD/AetherMUD website. Recollections are
+subjective and may need verification against the game or its code.
+
+
+Gameplay and interface recollections
+------------------------------------
+
+Room exits were bold green. Room descriptions used very little color. The
+limited color made the green radio text, red-and-white OOC text, and blue tells
+stand out.
+
+The score command used an ASCII border. There were multiple score commands and
+an equipment command showing worn or equipped items. The thirst-quenched status
+was blue; a similar blue status appeared when a character was stoned after
+using drugs.
+
+The HUDs were similar to Dead Souls HUDs: a green display with notices such as
+"A Glitterboy power armor is standing here."
+
+Real-time healing varied by character: Juicers healed in a few minutes, dragons
+in roughly an hour or two, and humans much more slowly.
+
+Players chose a race and/or class, and anything included in that choice was
+added automatically when it had been coded. To get other abilities, players
+had to wait for a wizard and consult lists. A clean skill picker could show
+categories and only list abilities the character can learn.
+
+Great Horned Dragons had MDC only, not HP plus SDC. They could use "metamorph
+human" or "metamorph <race>" to change their shape and appearance, and could
+fit into human-sized armor.
+
+The game also had psionics such as telepathy and spells such as Swimasafish and
+Windrush.
+
+
+Places, encounters, and items
+-----------------------------
+
+Splynn:
+- The Sword of Atlantis was reportedly in the ocean rift.
+- In the bar, Rocky had a 100-MD rechargeable PPE armor talisman. It could be
+  activated from inventory without wearing it and worked for every race except
+  Hawrk-Duhk and similar races.
+- To reach the black market, go south as if heading to Rocky's, then all west,
+  then one north, and knock on the pillar. The entrance opens. The market sold
+  Predator-style armor that made the wearer invisible, net guns, and other
+  items.
+
+Hydra encounter and weapons:
+- A Hydra could be targeted with Windrush and sent into another room. The
+  recollection is that the player could stay there as well.
+- That room had a rock which, when pushed, revealed a jagged obsidian blade,
+  reportedly a very strong sword.
+- There was also a metal hilt that could be charged with PPE to create a flame
+  for a limited duration. The item was also remembered as a strong sword.
+
+Catacombs:
+- The Ghostly Katana of Soul Slaying loaded in the catacombs, like the obsidian
+  blade. It ignored armor and dealt MD or SDC directly to the target's body,
+  depending on the target.
+
+
+Systems and NPCs
+----------------
+
+Rifts and Moxim:
+- Moxim opened rifts between the three areas.
+- The remembered command was "rift <target>" (also recalled as
+  "rift <destination>"). Moxim took universal credits, spoke an incantation,
+  and opened a rift that players had to enter manually.
+- Another player could enter the same rift. It collapsed after a short time.
+
+Falconry and pets:
+- With falconry, trading the right item to a shopkeeper could earn the player a
+  pet hawk that followed them and ate the corpses of enemies they killed.
+- The hawk responded to say commands according to the player's falconry skill.
+  At 98% it almost always obeyed; at 65% it sometimes just squawked.
+
+
+Historical notes and development recollections
+----------------------------------------------
+
+In a conversation with my brother, who had been a wizard for a long time, I
+learned more about RiftsMUD's origins. My understanding is that Chris completed
+roughly 30-35% of the conversion. A head coder modified much of the game, while
+Chris generally handled work that the coding wizards did and followed their
+examples. Macgyver reportedly handled most of the difficult work, including
+OCC/RCC conversions and MDC.
+
+Moxim detail recalled from that conversation: "You had to manually enter the
+rifts, and you handed him credits with a command instead of saying something,
+but it works great." The command was reportedly "rift <target>"; Moxim took
+the money.
+
+
+Ideas for possible future features
+----------------------------------
+
+- Give smugglers an ability to convert regular credits and black-market credits
+  in either direction. They could set an exchange rate that improves with
+  level, perhaps offering the service through a paid menu.
+- Add secret classes, like Sunaj, that players unlock for their accounts by
+  completing specific tasks.
+- Modify makeroom.c or the room-creation tool, then give a mob access to it to
+  automate Merc group base creation.
+- Add in-game creation systems, such as Merc group creation and making
+  cyborgs or androids. The Juicer process could also be implemented as it
+  appears in the books.
+- Eventually let a character start a new OCC at level 1. A player-file flag
+  could prevent doing this more than once. This would need extensive testing
+  to avoid excessive power creep.
+
+
+Archived website material
+=========================
+
+The following sections preserve information copied from old RiftsMUD/AetherMUD
+website material. They are reference text, not necessarily a description of
+the current game.
+
+RiftsMUD 2.1
+------------
+
+Welcome to RiftsMUD 2.1. RiftsMUD is a multi-user dungeon based on Palladium
+Books' Rifts role-playing game. It allows players to select from over 50 races,
+50 Occupational Character Classes, 150 skills, and countless magic spells,
+psionics, and abilities. The game includes locations such as Chi-town, New
+Camelot, Splynn, and other worlds. Come see why RiftsMUD is the longest-running
+Rifts-based MUD on the web!
+
+The Third World War has crippled the earth, killing millions. Their energy
+pours back into the earth, erupting the magical rivers called ley lines with
+devastating consequences. Where these lines cross, nexus points open
+destructive rifts, gateways to unknown lands. These mystic portals unleash the
+nightmarish monsters of thousands of worlds upon our homeland. Technology and
+magic now clash for the fate of humanity in this apocalyptic landscape.
+
+RiftsMUD is currently running on the mighty server Tonster, thanks to Arzach.
+The lib is custom-coded by the administrator.
+
+World information: The Americas
+-------------------------------
+
+The Americas consist of present-day North America, Central America, and South
+America. North America is home to two large conflicting forces: the Federation
+of Magic and the Coalition States. Outside these territories lie vast amounts
+of thick wilderness and danger. Bloodthirsty vampires rule most of Mexico.
+Moving into South America, jungles, swamps, and mountains make up most of the
+terrain. A few pockets of civilization are scattered throughout the continent.
+Rare 20th-century technology makes for good yet dangerous treasure hunting.
+
+[Artwork caption: Splynncryth - "psi-stalker"]
+
+Chi-town:
+The capital of the Coalition States. CS troops--mutant dog boys, psi-stalkers,
+SAMAS pilots, and grunts--heavily patrol the area. Dangerous for the
+unprepared D-bee. Small shanty towns surround the fortified city, where crime
+is high. It is not the best place to stay. The CS patrols there let everyone
+fight for themselves.
+
+Lone Star:
+The Coalition's headquarters for mutant creation and research. There are heavy
+CS patrols in the area. A decent, livable city--if human. Many D-bees are
+captured and used for experiments. Another place where D-bees should not
+explore without proper gear.
+
+Horton:
+A small human town. It seems friendly enough and welcomes anyone. Surrounded
+by forest, it is prone to dangerous wild creatures wandering in and preying on
+the weakly defended townsfolk. The only way in or out, besides days of travel
+through the wilderness, is by hovertrain.
+
+Puerto Angel:
+Once home to humans, vampires now roam free. Better bring a cross and some
+water! Though tolerant of most folk, they will fight to the death if attacked.
+Some have traveled as far north as the suburbs of Chi-town looking for prey.
+The beaches next to the ocean make a wonderful resting spot.
+
+Coming soon:
+- Additions to the Burbs and the fortified city itself: secret entrances,
+  quests, new mobs, and many new shops.
+- Stormshire, one of the great places to visit in the Magic Zone: a huge city
+  and wilderness areas to explore, with secrets, new items, and mobs.
+
+Atlantis
+--------
+
+The legendary continent of Atlantis has mysteriously appeared on Earth again.
+However, it is no longer ruled by the wise and benevolent Atlanteans, but by a
+ruthless alien intelligence race known as the Splugorth. Lord Splynncryth and
+his minions now claim the land, turning it into a mysterious and magical land
+with monstrous denizens.
+
+Splynn is the capital and best known for the Market, an inter-dimensional
+shopping area where just about anything and everything can be found, from
+weapons and power armor to slaves.
+
+Alvurron is the city of the gargoyles. Only the brave-of-heart adventure into
+this city, where the winged beasts fly overhead and cavernous dwellings are
+scattered around.
+
+The Preserves are Lord Splynncryth's great hunting grounds on the west side of
+the continent. They are filled with ravenous monsters of all sorts, and
+nomadic tribes of lesser creatures (such as humans) roam there. Perhaps it is
+time to take a hunting party into this savage area. Be prepared and pack plenty
+of e-clips.
+
+Atlantis highlights include:
+- Slave trading: the active ability to buy and own slaves.
+- The Market and its countless services.
+- Dozens of secrets that only the smart and able will discover.
+
+Ratings:
+- Services: ****
+- Difficulty: *****
+- Mob numbers: ***
+
+Africa: under construction
+
+Australia: under construction
+
+Japan: under construction
+
+Europe
+------
+
+Welcome to Europe. Here is where you will find the City of New Camelot. Who
+knows--perhaps the King will make an appearance, flanked by his loyal servant
+Mrrlyn. Here you can explore the royal gardens and browse through various
+shops along Market Street; just be careful, as some people say the gardens are
+alive. Now off to what is left of pre-Rifts Germany, which is ruled by the
+NGR. The technology here is almost unbeatable compared to many of the other
+weapons-manufacturing industries. Be on the lookout, though: some soldiers
+harbor the same feelings toward D-bees as the dreaded Coalition States do.
+
+
+AetherMUD help files
+--------------------
+
+Available help files:
+
+aberrant  abilities  account  advance  air warlock  alias
+alignment  anarchist  ansi  assassination  assist  assistance
+atlantean nomad  attack  autododge  autoparry  body fixer  bot
+bots  bounty hunter  brief  bug  card  chat
+city rat  coalition grunt  color  colorize  combat  commands
+communication  concept  concept1  concept2  consent  converse
+crazy  cs grunt  cs military specialist  cs ranger  cs samas pilot  cs samas rpa
+cs specialist  cs tech-officer  cs technical officer  cs tech officer  customize  cyber-doc
+cyber-knight  cyberknight  death  delphi juicer  description  diabolic
+disclaimer  disposition  dodge  drop  echo  eject
+email  emote  eq  exa  examine  experience
+face  faq  forger  forget  forward  freelance spy
+get  getting-started  gifted gypsy  give  glitter boy pilot  glitterboy pilot
+goal  greet  harassment  headhunter  help  history
+horror  hyperion juicer  i  icq  idea  index
+information  information sharing  insert  introduce  introduction  introduction2
+iss peacekeeper  iss specter  items  juicer  kill  kittani field mechanic
+kittani warrior  knight  l  language  laugh  left
+levels  lineecho  linerows  line walker  look  map
+master assassin  mercs  misc  miscreant  movement  multi-playing
+multiplaying  mystic  names  nega-psychic  news  ngr mechanic
+ngr soldier  ninja juicer  nomad  ntset protector  occs  ooc
+operator  palmer  palmer2  parry  password  pemote pskills
+picture  pirate  position  post  principled  privacy
+privacy-policy  professional thief  prompt  psihelp  psionics  quests
+quit  radio  religion  remember  remove  reply
+reporting  rest  riftsmud  right  rogue scholar  rogue scientist
+roleplaying  royal knight  rules  rules.990925  rules.old  sailor
+save  saving throws  say  sbar  score  scrupulous
+sentiment  sirname  skills sskills  slave  smuggler  special forces
+staff  start  starting equipment  stats  stop  suicide
+syntax  take  tattooed-man  tell  testcolor  thank
+think  three strikes policy  tips  trigger  triggers  typo
+unload  unprincipled  unwield  vagabond  vehicles  view
+wake  weapon  wear  whimpy  whisper  who  wield
+wilderness scout  wimpy  withdraw  wizardship  wizardship.old  wizardship2
+worn  www
+
+
+RiftsMUD races and OCCs
+-----------------------
+
+Currently available races
+(* denotes ability to get an O.C.C.; the source text says to mail
+admin@aethermud.com to report mistakes.)
+
+Algor Frost Giant *
+Atlantean *
+Basilisk
+Bearman *
+Bogie
+Brownie
+Burster
+Changeling *
+Common Faerie
+Common Pixie
+Conservator
+Coyle *
+Dog Boy
+Dwarf *
+Elf *
+Equinoid
+Fire Dragon
+Frost Pixie
+Gargoyle
+Goblin *
+Great Horned Dragon
+Green Wood Faerie
+Gurgoyle
+Hawrke Duhk (NEW!)
+Hawrk-ka (NEW!)
+Human *
+Ice Dragon
+Jotan *
+Kankoran *
+Mind Melter
+Night-Elves Faerie
+Nimro Fire Giant *
+Ogre *
+Orc *
+Pogtal - Dragon Slayer
+(CS) Psi-stalker
+Rahu-man *
+Ratling *
+Secondary Vampire
+Silver Bells Faerie
+Thunder Lizard Dragon
+Titan *
+Tree Sprite
+Troll *
+Water Sprite
+Werebear
+Weretiger
+Werewolf
+Wild Psi-stalker (NEW!)
+Wild Vampire
+
+Currently available OCCs
+
+Atlantean Nomad (NEW!)
+Atlantean slave (NEW!)
+Body Fixer
+Bounty Hunter
+City Rat
+CS Grunt
+CS Ranger
+CS Military Specialist
+CS SAMAS RPA Pilot
+CS Technical Officer
+Cyber-Doc
+Cyber-Knight
+Forger
+Freelance Spy
+Glitter Boy Pilot
+Gifted Gypsy
+Headhunter
+ISS Peacekeeper
+ISS Specter
+Juicer
+Knight (Europe)
+Master Assassin
+Ninja Juicer
+NTSET Protector
+Operator
+Pirate (S.A.)
+Professional Thief
+Rogue Scholar
+Royal Knight
+Sailor (S.A.)
+Smuggler
+Special Forces (Merc)
+Vagabond
+Wilderness Scout
+
+Special limited OCCs:
+Ley Line Walker
+Maxi-Man
+Sunaj Assassin (NEW!)

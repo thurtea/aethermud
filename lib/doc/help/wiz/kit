@@ -1,0 +1,26 @@
+kit
+===
+
+Syntax: kit
+        apprentice
+
+Apprentice-only tool. Pick a staff track, draft the small task for that
+track, and submit it for domain review.
+
+  1. Choose track (rp / domain / coding / admin)
+  2. View task brief
+  3. Draft / edit submission
+  4. Submit to domain queue
+  5. View my submission status
+  6. Read my track's handbook page
+
+Domain wizards review via dominate option 10.
+Coding wizards review the coding queue via: review
+
+The admin track is read-only shadowing: read the admin handbook page
+(option 6, or read binder in the Admin Chamber). It has no task to draft
+or submit and no write tools.
+
+Ready for setrole is a flag only. An admin must still run setrole.
+
+See also: help apprentice *wizard staff, help setrole

@@ -1,0 +1,39 @@
+COMPANION
+
+A companion is a hired NPC who travels and fights alongside you. Your
+companion token (worn at the neck) marks the bond. Only the token's owner
+can give orders, and you can have one companion at a time.
+
+COMMANDS
+  companion call             bring your companion to you
+  companion follow           follow you from room to room
+  companion stay             wait in the current room (turns assist off)
+  companion assist           join every fight you are in until told otherwise
+  companion attack <target>  attack that target, and only that target
+  companion cease            stop fighting and turn assist off
+  companion status           MDC, current orders, assist on/off, and where she is
+  companion dismiss          send your companion away (call brings her back)
+
+HOW SHE BEHAVES
+  She never starts a fight on her own, never loots, and will not attack
+  players or other companions.
+
+  With assist on, whenever you are fighting an NPC in the same room she
+  joins in against it. When that fight ends she joins your next one. She
+  only fights what you are fighting; she does not pick other targets.
+  Assist stays on until 'companion cease', 'companion stay', dismissal,
+  a knockout, or logging out. Ordering assist also sets her to follow.
+
+  If something attacks her, she defends herself. Use 'companion cease' to make her stop.
+  If she can't follow you into a room, she waits there and tells you.
+
+KNOCKED OUT
+  If her MDC runs out she is knocked out: no corpse, nothing lost. She
+  can be called again after about 10 minutes, at half MDC.
+
+LOGGING OUT
+  When you log out she leaves with you. When you log back in she rejoins
+  you a few seconds later. If you reconnect after losing your link, type
+  'companion call'. Kills she lands give you no experience.
+
+SEE ALSO: combat, wp

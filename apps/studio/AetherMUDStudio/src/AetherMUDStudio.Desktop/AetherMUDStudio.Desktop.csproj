@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>AetherMUDStudio</AssemblyName>
+    <RootNamespace>AetherMUDStudio.Desktop</RootNamespace>
+    <Version>2.0.1</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <BuiltInComInteropSupport>false</BuiltInComInteropSupport>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- 1.3.0: icon generated at build time from Assets/studio-icon.svg (target StudioIcon below) -->
+    <StudioIconIco>$(BaseIntermediateOutputPath)studio-icon\studio-icon.ico</StudioIconIco>
+    <ApplicationIcon>$(StudioIconIco)</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AetherMUDStudio.Core\AetherMUDStudio.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.2.3" />
+    <PackageReference Include="Avalonia.AvaloniaEdit" Version="11.1.0" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.2.3" />
+  </ItemGroup>
+  <!-- Rasterize the SVG with tools/studio/make_icon.sh (ImageMagick) when it changed; embed the .ico as the
+       window icon (MainWindow.LoadIcon). The same file is the Windows executable icon (ApplicationIcon). -->
+  <Target Name="StudioIcon" Inputs="Assets\studio-icon.svg;..\..\..\tools\studio\make_icon.sh" Outputs="$(StudioIconIco)">
+    <Exec Command="bash &quot;$(MSBuildProjectDirectory)/../../../tools/studio/make_icon.sh&quot; &quot;$(MSBuildProjectDirectory)/Assets/studio-icon.svg&quot; &quot;$(StudioIconIco)&quot;" />
+  </Target>
+  <Target Name="StudioIconResource" BeforeTargets="BeforeBuild" DependsOnTargets="StudioIcon">
+    <ItemGroup>
+      <EmbeddedResource Include="$(StudioIconIco)" LogicalName="AetherMUDStudio.studio-icon.ico" />
+    </ItemGroup>
+  </Target>
+</Project>

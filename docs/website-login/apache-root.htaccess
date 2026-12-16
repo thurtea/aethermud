@@ -1,0 +1,21 @@
+# AetherMUD website for Apache: copy to the web folder as .htaccess (next to index.html).
+# Needs mod_rewrite, and AllowOverride All (or at least AuthConfig FileInfo Indexes Options) for the site's folder.
+Options -Indexes
+DirectoryIndex index.html
+
+RewriteEngine On
+# Basic auth only over HTTPS: plain HTTP redirects first.
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Public: the front page and its picture and icon. Members: /members/ (its own .htaccess asks for the login).
+RewriteRule ^$ - [L]
+RewriteRule ^index\.html$ - [L]
+RewriteRule ^assets/[^/]+$ - [L]
+RewriteRule ^members(/.*)?$ - [L]
+# Anything else (the old public pages, /downloads/, /studio.html, dot files): not found.
+RewriteRule ^ - [R=404,L]
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

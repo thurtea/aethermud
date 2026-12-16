@@ -1,0 +1,17 @@
+TELL
+
+Syntax: tell <staff member> <message>
+
+Players may tell a staff member who is online, for example to request
+skills or an Occupational Character Class (see help occs). Type who to see
+who is on. Tells between players are not available: to speak privately with
+another character, use the telepathy psionic power, which reaches only a
+character you have been introduced to.
+
+When a staff member tells you something, answer with 'reply <message>'.
+
+Staff may tell anyone, on this mud or on another mud:
+  tell <name> <message>
+  tell <name>@<mud> <message>
+
+SEE ALSO: reply, who, occs, skillrequest, telepathy, introduce, say

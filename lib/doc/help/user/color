@@ -1,0 +1,26 @@
+COLOR
+
+Syntax: colorize [on|off]
+        color on|off
+
+AetherMUD is plain text. Color is off by default, and even with color
+turned on only a few kinds of message are ever colored:
+
+  Room exits          bold green
+  Radio               green
+  OOC channel         red
+  Tells and replies   bold blue name and colon only, for example
+                      "Thurtea tells you:" or "You reply to Thurtea:".
+                      The message itself stays in your normal color.
+  Status effects      blue (thirst quenched, stoned) in score
+
+Everything else, including room text, speech, NPCs, help, and system
+messages, stays in your terminal's normal color.
+
+Turn color on:   colorize on   (or: color on)
+Turn color off:  colorize off  (or: color off)
+
+Color codes typed into say, tell, emotes, or anything else are removed,
+not shown.
+
+See also: colorize, sbar

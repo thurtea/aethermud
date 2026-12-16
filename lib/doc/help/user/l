@@ -1,0 +1,9 @@
+l
+=
+
+l is a built-in alias for look. Typed alone it looks at the room; anything
+typed after it is passed on, so 'l <words>' is 'look <words>'.
+
+Aliases belong to your character; type alias to list yours.
+
+See also: look, exa, alias

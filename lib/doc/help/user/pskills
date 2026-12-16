@@ -1,0 +1,14 @@
+PSKILLS: Primary skills of your skill list
+
+Syntax: pskills
+
+DESCRIPTION:
+  Lists the primary skills of your skill list: your O.C.C.'s, or, if you
+  have no O.C.C., your Race/RCC's own list when the game has one. Each skill
+  shows your percentage, 'held' for a bonus skill, or '-' when it is on your
+  list but you do not know it yet.
+
+  To ask for a skill, use skillrequest (characters with an O.C.C.) or tell a
+  wizard who is online.
+
+SEE ALSO: sskills, skills, skillrequest, tell, occs, score

@@ -1,0 +1,15 @@
+SSKILLS: Secondary skills, and what you can pick
+
+Syntax: sskills
+
+DESCRIPTION:
+  Shows the secondary and elective skills you have, then what your skill
+  list lets you pick: elective skills from the categories your list names,
+  and secondary skills from any category. Your list is your O.C.C.'s, or,
+  if you have no O.C.C., your Race/RCC's own list when the game has one.
+
+  Type skills <category> to see every skill in a category, with the ones you
+  know marked. To ask for a skill, use skillrequest (characters with an
+  O.C.C.) or tell a wizard who is online.
+
+SEE ALSO: pskills, skills, skillrequest, tell, abilities, score

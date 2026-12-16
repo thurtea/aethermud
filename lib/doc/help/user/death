@@ -1,0 +1,25 @@
+DEATH: How death works in the Rifts
+
+When your character is killed, your corpse stays where you fell and
+holds everything you carried and wore. Your lives remaining are shown
+in score.
+
+WITH LIVES LEFT:
+  The death costs one life. You lie in darkness for a few moments until
+  two strangers find you and patch you up (vampires sink into torpor
+  instead). Then you are returned to where you fell with a quarter of
+  your HP or MDC restored, and you keep a new scar that others can see
+  when they look at you. Loot your corpse to get your gear back. It
+  dissolves after about 10 minutes and drops what is left on the ground.
+
+WITH NO LIVES LEFT:
+  The same recovery happens, but you also lose 10 percent of your
+  experience (above level 1) and 10 percent of your credits drop as a
+  credit chip where you fell. There is no permanent death.
+
+If the place where you fell cannot be reached, you are brought to your
+respawn point instead and told so. Logging out or losing the connection
+during the recovery does not cost another life: it continues when you
+return.
+
+SEE ALSO: suicide, score, sbar

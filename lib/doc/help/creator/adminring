@@ -1,0 +1,18 @@
+ADMIN RING: one ring instead of the staff tools (admins only)
+
+To get it:     clone /domains/adm/wiz_tools/admin_ring
+Then:          ring          lists the tools bound to it
+
+While an arch or head arch carries the ring, the tools of the admin
+position (staff of demotion, staff of dominion, staff of creation,
+RP skill tool, tattoo gun) are bound to it: they are not listed in your
+inventory, weigh nothing and cannot be dropped. Their commands work as
+usual: promote, demote, dominate, review, build, clone, purge, the
+creation commands, tool, rptool and inscribe.
+
+Login does not give you the tools again while you carry the ring; it
+finds them already bound.
+
+To stop using it, drop or dest the ring: every tool is listed again and
+has its weight back. Anyone else who holds the ring gets nothing from it.
+Demotion removes the ring together with every staff tool.

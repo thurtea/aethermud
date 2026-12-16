@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Domain wizard - AetherMUD staff</title>
+  <meta name="description" content="AetherMUD domain wizard guide.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <nav class="site">
+    <a href="staff.html">Staff guides</a>
+    <a href="admin.html">Admin</a>
+    <a href="domain.html" aria-current="page">Domain</a>
+    <a href="coding.html">Coding</a>
+    <a href="qcs.html">QCS</a>
+    <a href="roleplay.html">Roleplay</a>
+    <a href="apprentice.html">Apprentice</a>
+    <a href="studio.html">Studio</a>
+  </nav>
+  <p class="notice">Staff only. This page is not part of the public site.</p>
+
+  <h1>Domain wizard</h1>
+  <p>Position: domain_wiz. Tool: Staff of Dominion (<code>dominate</code>).</p>
+
+  <h2 id="menu">Dominion menu</h2>
+  <ol>
+    <li>Create new domain directory</li>
+    <li>Assign domain to coding wizard</li>
+    <li>List all domains</li>
+    <li>Set domain description</li>
+    <li>Teleport to domain start room</li>
+    <li>Grant building access</li>
+    <li>Revoke building access</li>
+    <li>List players in domain</li>
+    <li>Reset loaded rooms in domain</li>
+    <li>Apprentice submissions: list, read, approve, reject, forward, ready for setrole</li>
+    <li>Vendor stalls: list, create in this room, assign owner, remove owner</li>
+  </ol>
+
+  <h2 id="stalls">Vendor stalls</h2>
+  <p>Option 11. Stand in the room, create the stall, then give it an owner. Stalls survive reboots. Owners stock and price goods with <code>stall</code>; buyers use <code>list</code> and <code>buy</code>.
+  Credits only.</p>
+
+  <h2 id="building">Building areas</h2>
+  <pre>/domains/&lt;areaname&gt;/
+/realms/&lt;wizname&gt;/area/</pre>
+  <p>Studio's Area Editor only ever exports into the review area. In Studio's Editor you can work on any file in your
+  own domain (except its adm/ folder). Your changes stay drafts until you send them in, and an admin signs off before
+  anything goes live.</p>
+
+  <footer>AetherMUD, a post-apocalyptic science-fantasy MUD. Runs on FluffOS with an LPC mudlib.</footer>
+</body>
+</html>

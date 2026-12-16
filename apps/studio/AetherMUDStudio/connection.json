@@ -1,0 +1,6 @@
+{
+  "Host": "fedora",
+  "User": "thurtea",
+  "Port": 22,
+  "ProjectDir": "/home/thurtea/servers/am"
+}

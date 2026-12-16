@@ -1,0 +1,44 @@
+PSI: Use a psionic power
+
+Syntax: <powerword> [<target>]
+        psi <power> [at <target>]
+        psi <power> <target>
+
+Quickest way: type the power as one word. Drop the spaces and keep every
+word; hyphens are optional.
+  telepathy thurtea hello   send a thought (you must be introduced)
+  bioregeneration           same as bio-regeneration
+  mindbolt brodkil
+The spaced name works too (mind bolt brodkil), and so does the prefix:
+  psi <power> [at <target>]
+
+Powers that act on the room or on you need no target. Powers that need a
+target use your current opponent in combat, otherwise they ask
+"<Power> at whom?  Syntax: <word> <target>". A target name that matches
+no one gets "You don't see that here." and costs nothing. A word you do
+not know as a power gets the normal "What?". Power words that are also
+commands (psisword, telemechanics, ...) are listed in help psionics;
+adding "psi" to a one-word power (psiswordpsi) always means the power.
+
+Same name as a spell (telekinesis, sense evil, sense magic): the spell is
+used if you know it, otherwise the psionic. "psi" always means the psionic
+and "cast" always means the spell.
+
+DESCRIPTION:
+  Activate a known psionic power. Each power costs ISP. In combat, using
+  psi costs one attack from your APM pool. One attack each round is kept
+  back from your automatic melee for this. With no attack left you see
+  "You have no actions left this melee round." and no ISP is spent.
+
+  Examples:
+    psi telepathy at guard
+    psi mind block
+    psi telekinesis at crate
+    psi bio-regeneration
+
+NOTES:
+  You must have psionic access through your race or OCC.
+  Type help psionics for a list of common powers and ISP costs.
+  Several powers also have shortcut commands (telepathy, telekinesis, etc.).
+
+SEE ALSO: psionics, meditate, abilities, score

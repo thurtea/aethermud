@@ -1,0 +1,11 @@
+testcolor
+=========
+
+Syntax:
+  testcolor
+
+Prints a sample of every named text color and every background color, then
+bold, so you can check what your terminal displays. If you see %^ markers
+instead of colors, type colorize first.
+
+See also: colorize, color

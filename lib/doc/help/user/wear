@@ -1,0 +1,16 @@
+Syntax: <wear [item]> or <wear [item] on [limb]>
+
+Wears armor, clothing or an accessory. Each item goes to the body parts
+it is made for, if nothing of the same type is already worn there.
+
+Slots include body armor, head, eyes (goggles), neck (necklace), shirt,
+back, belt, legs (pants), hands, finger (ring), feet and shield.
+Clothing and accessories can be worn together with body armor.
+
+Some items can be worn on more than one limb (mostly rings). For those
+you must name the limb, for example: wear ring on left hand
+
+Only body armor absorbs hits. Ruined armor can be worn but gives no
+protection until repaired. See 'help armor'.
+
+SEE ALSO: remove, eq, armor, repair

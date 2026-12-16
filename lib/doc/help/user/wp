@@ -1,0 +1,39 @@
+W.P. (WEAPON PROFICIENCY)
+
+A W.P. skill is training with one class of weapon. When you wield a
+weapon whose W.P. you know, you get a bonus to strike:
+
+  +1 to strike at level 1, and another +1 at levels 3, 6, 9, 12 and 15.
+
+Without the matching W.P. you can still use the weapon, with no bonus
+and no penalty. If you wield two weapons, the better bonus counts.
+
+WEAPON CLASSES
+  W.P. Energy Pistol   laser, plasma and other energy pistols
+  W.P. Energy Rifle    laser, pulse and other energy rifles
+  W.P. Heavy Weapons   rail guns, boom guns and other heavy weapons
+  W.P. Rifle           conventional rifles and shotguns
+  W.P. Automatic Pistol, W.P. Revolver, W.P. Submachine Gun
+  W.P. Sword           swords, vibro-swords, psi-swords
+  W.P. Knife           knives, daggers, vibro-knives
+  W.P. Blunt           clubs, maces, hammers
+  W.P. Spear           spears, lances and other pole arms
+  W.P. Staff, W.P. Archery
+
+You get W.P. skills from your OCC and from your skill picks during
+character creation (skills weapons, then pick skill <name>). When an OCC
+grants a number of W.P. of your choice (for example "two ancient, two
+modern"), creation asks you to choose them right after the OCC:
+
+  pick wp <name>     for example: pick wp energy rifle
+
+  Ancient: knife, sword, blunt, chain, spear, staff, archery
+  Modern:  energy pistol, energy rifle, heavy weapons, rifle, revolver,
+           automatic pistol, submachine gun
+
+CHECKING
+  combat     shows each wielded weapon, its W.P., and the bonus.
+             The Strike line already includes it.
+  skills     lists the W.P. skills you know.
+
+SEE ALSO: combat, weapons, skills, wield
