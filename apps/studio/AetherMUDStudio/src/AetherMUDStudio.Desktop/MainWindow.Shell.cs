@@ -201,12 +201,18 @@ public sealed partial class MainWindow
         var user = new TextBox { Text = _profile.User };
         var port = new TextBox { Text = _profile.Port.ToString() };
         var dir = new TextBox { Text = _profile.ProjectDir };
+        var lib = new TextBox { Text = _profile.LibDir };
+        var driver = new TextBox { Text = _profile.DriverPath };
+        var config = new TextBox { Text = _profile.ConfigPath };
         var err = new TextBlock { Foreground = Palette.Error, TextWrapping = TextWrapping.Wrap };
         var w = new Window { Title = "Connection Settings", Width = 520, SizeToContent = SizeToContent.Height, Background = Palette.Window, WindowStartupLocation = WindowStartupLocation.CenterOwner, CanResize = false };
         var save = new Button { Content = "Save and Connect", Padding = new Thickness(14, 6), Margin = new Thickness(0, 0, 8, 0) };
         var cancel = new Button { Content = "Cancel", Padding = new Thickness(14, 6) };
         var p = new StackPanel { Spacing = 8, Margin = new Thickness(18) };
         p.Children.Add(Labeled("Host", MaskedHost(host, out _))); SettingsHost = host; p.Children.Add(Labeled("SSH user", user)); p.Children.Add(Labeled("SSH port", port)); p.Children.Add(Labeled("Project directory (on Fedora)", dir));
+        p.Children.Add(Labeled("Library directory (on Fedora)", lib));
+        p.Children.Add(Labeled("Driver file (on Fedora)", driver));
+        p.Children.Add(Labeled("Driver config file (on Fedora)", config));
         p.Children.Add(new TextBlock { TextWrapping = TextWrapping.Wrap, Foreground = Palette.Muted, FontSize = 12,
             Text = "Uses your existing SSH key and known_hosts through the Windows OpenSSH client. No passwords are stored; unknown or changed host keys are refused." });
         p.Children.Add(err);
@@ -216,6 +222,7 @@ public sealed partial class MainWindow
         save.Click += (_, _) =>
         {
             _host.Text = host.Text; _user.Text = user.Text; _port.Text = port.Text; _dir.Text = dir.Text;
+            _lib.Text = lib.Text; _driver.Text = driver.Text; _config.Text = config.Text;
             if (!ReadProfile()) { err.Text = _stateDetail.Text; return; }
             ok = true; w.Close();
         };

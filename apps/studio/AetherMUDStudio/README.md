@@ -92,8 +92,14 @@ unchanged). It runs the established test suites on the Fedora machine over SSH a
 
 - Launch: double-click `AetherMUDStudio.exe` from the portable ZIP (self-contained; no .NET install,
   no administrator rights).
-- Connection profile: host, SSH user, port, project directory. Saved in
+- Connection profile: host, SSH user, port, server-side Studio project directory, library directory,
+  driver executable and driver configuration file. Saved in
   `%APPDATA%\AetherMUDStudio\connection.json`; no passwords or keys are stored.
+- Connection validates that the server-side paths exist and have the expected basic structure. Existing
+  profiles need the three new paths filled in. Draft staging is separated by the selected library, driver
+  and config paths; changing the target clears the staff session.
+- The legacy test suites do not yet support these configurable targets and are refused rather than run
+  against a different game. Studio area validation and the isolated Godling/hawk test are not yet available.
 - SSH: the Windows OpenSSH client (`C:\Windows\System32\OpenSSH\ssh.exe`) with your existing key or
   ssh-agent, `BatchMode=yes` (never prompts) and `StrictHostKeyChecking=yes` (unknown or changed host
   keys are refused, never accepted). Verify the host key once with `ssh user@host` in a terminal.

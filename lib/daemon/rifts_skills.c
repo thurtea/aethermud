@@ -776,6 +776,9 @@ int query_skill_pct(object player, string skill_name) {
     /* guidespells3-20261211: Swim as a Fish (Superior), base skill 98% */
     if(key == "swimming" && (int)player->query_property("swim_superior") > time() &&
        (int)player->query_skill(key) < 98) return 98;
+    /* godskills-20261216 (owner 2026-12-16): a godling has every Rifts skill at 98% */
+    if(lower_case("" + (string)player->query_race()) == "godling" &&
+       mapp(query_rifts_skill(key)) && (int)player->query_skill(key) < 98) return 98;
     return (int)player->query_skill(key);
 }
 

@@ -6,7 +6,7 @@ set -euo pipefail
 umask 077
 # AM_ROOT: the repo root derived from this script's location; the AM_ROOT environment variable overrides it.
 AM_ROOT="$(cd -- "${AM_ROOT:-$(dirname -- "${BASH_SOURCE[0]}")/../..}" 2>/dev/null && pwd -P)" || AM_ROOT=""
-[ -n "$AM_ROOT" ] && [ -f "$AM_ROOT/mud.sh" ] && [ -d "$AM_ROOT/nightmare3_fluffos_v2/lib" ] || { echo '{"ok":false,"error":"not an AetherMUD root (needs mud.sh and nightmare3_fluffos_v2/lib)"}'; exit 2; }
+[ -n "$AM_ROOT" ] && [ -f "$AM_ROOT/tools/testsuite/run_suite.py" ] || { echo '{"ok":false,"error":"invalid Studio project directory"}'; exit 2; }
 ROOT="$AM_ROOT"
 DIR="${STUDIO_CRASH_DIR:-$ROOT/apps/studio/staging/crash}"
 [ "${1:-}" = save ] || { echo '{"ok":false,"error":"usage: crash.sh save"}'; exit 2; }

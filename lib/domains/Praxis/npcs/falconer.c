@@ -1,6 +1,7 @@
 // /domains/Praxis/npcs/falconer.c
-// Falconer NPC in monument_square. Trades leather glove for a trained hawk.
-// Player must have Falconry skill.
+// Falconer NPC in monument_square. Trades a leather glove (common) or a
+// jagged obsidian blade (rare) for a trained hawk. Player must have Falconry skill.
+// falcontrade-20261216 (owner 2026-12-16): obsidian blade accepted; hawks never fight.
 
 #include <std.h>
 #include <daemons.h>
@@ -25,19 +26,29 @@ void create() {
     set_aggressive(0);
     set_property("no_steal", 1);
     add_response("hawk",
-        "I train and sell hunting hawks. If you have the skill to handle one\n"
-        "and bring me a proper leather gauntlet, I can set you up. A trained\n"
-        "hawk is worth more than credits. They are partners.\n");
+        "I train hunting hawks. If you have the Falconry skill and bring me a\n"
+        "leather falconry glove, or something rarer like a jagged obsidian blade,\n"
+        "I can set you up. A trained hawk is worth more than credits. They are\n"
+        "partners, not soldiers: a hawk will not fight for you.\n");
     add_response("glove",
         "A leather falconry glove is the first requirement. The general store\n"
-        "carries them. One hundred credits. Bring me one and we will talk.\n");
+        "carries them. One hundred credits. Bring me one and we will talk.\n"
+        "A jagged obsidian blade will do as well, if you have one to spare.\n");
     add_response("falconry",
         "It is a skill, not a trick. The hawk obeys because it chooses to.\n"
         "You need actual Falconry skill before I trade you a bird.\n");
     add_response("trade",
-        "Give me a leather glove and I will match you with one of mine.\n"
+        "Give me a leather glove or a jagged obsidian blade, and have the\n"
+        "Falconry skill, and I will match you with one of mine.\n"
         "One hawk per customer. They do not split loyalty.\n");
     set_property("position_str", "tends to a hawk perched on his arm.");
+}
+
+/* What the falconer takes for a hawk: a leather glove, or the rare obsidian blade. */
+private int is_trade_item(object ob) {
+    if(!ob) return 0;
+    if((int)ob->query_property("is_leather_glove")) return 1;
+    return base_name(ob) == "/domains/Praxis/equipment/obsidian_blade";
 }
 
 private int giver_has_hawk(object giver) {
@@ -76,7 +87,7 @@ int receive_object(object ob, object giver) {
         ob->move(giver);
         return 1;
     }
-    if(!(int)ob->query_property("is_leather_glove")) {
+    if(!is_trade_item(ob)) {
         tell_object(giver,
             "The falconer looks at the " + (string)ob->query_short() +
             " and shakes his head. \"I have no use for that.\"\n");
@@ -86,7 +97,7 @@ int receive_object(object ob, object giver) {
     skill = (int)RIFTS_SKILLS_D->query_skill_percent(giver, "falconry");
     if(skill <= 0) {
         tell_object(giver,
-            "The falconer turns the glove over and hands it back.\n"
+            "The falconer turns " + (string)ob->query_short() + " over and hands it back.\n"
             "\"You do not have the Falconry skill. Come back when you do.\"\n");
         ob->move(giver);
         return 1;
@@ -97,7 +108,7 @@ int receive_object(object ob, object giver) {
         if(hawk) hawk->destruct();
         ob->move(giver);
         tell_object(giver,
-            "The falconer cannot settle a hawk with you right now and returns your glove.\n");
+            "The falconer cannot settle a hawk with you right now and hands it back.\n");
         return 1;
     }
     hawk->set_owner(giver);
@@ -105,8 +116,9 @@ int receive_object(object ob, object giver) {
     ob->destruct();
     tell_object(giver,
         "The falconer nods with approval and leads over a trained hawk.\n"
-        "\"She knows basic commands: attack, stay, come, hunt. Say them\n"
-        "aloud and she will respond. How well depends on your skill.\"\n");
+        "\"She knows: fly, stay, come, hunt, perch, scout. Say them aloud,\n"
+        "like 'say hawk hunt', and she will respond. How well depends on your\n"
+        "skill. She hunts and eats what you kill, but she will not fight.\"\n");
     giver->tell_room_living(room, giver, 0,
         " receives a trained hawk from the falconer.\n");
     return 1;

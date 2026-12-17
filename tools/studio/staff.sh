@@ -10,10 +10,10 @@
 set -euo pipefail
 # AM_ROOT: the repo root derived from this script's location; the AM_ROOT environment variable overrides it.
 AM_ROOT="$(cd -- "${AM_ROOT:-$(dirname -- "${BASH_SOURCE[0]}")/../..}" 2>/dev/null && pwd -P)" || AM_ROOT=""
-[ -n "$AM_ROOT" ] && [ -f "$AM_ROOT/mud.sh" ] && [ -d "$AM_ROOT/nightmare3_fluffos_v2/lib" ] || { echo '{"ok":false,"error":"not an AetherMUD root (needs mud.sh and nightmare3_fluffos_v2/lib)"}'; exit 2; }
+[ -n "$AM_ROOT" ] && [ -f "$AM_ROOT/tools/testsuite/run_suite.py" ] || { echo '{"ok":false,"error":"invalid Studio project directory"}'; exit 2; }
 ROOT="$AM_ROOT"
-LIB="${STUDIO_LIB:-$ROOT/nightmare3_fluffos_v2/lib}"
-STAGING="${STUDIO_STAGING:-$ROOT/apps/studio/staging/staff}"
+LIB="${STUDIO_LIB:-$ROOT/lib}"
+STAGING="${STUDIO_STAGING:-${STUDIO_WORKSPACE:-$ROOT/apps/studio/staging}/staff}"
 case "${1:-}" in
   status|redeem|rank|submit|review|approve|reject|commands|browse|draft-save|draft-load|draft-list|draft-delete|draft-diff|draft-check|file-request|file-status|file-view) ;;
   *) echo '{"ok":false,"error":"usage: staff.sh status|redeem|rank|submit|review|approve|reject|commands|browse|draft-save|draft-load|draft-list|draft-delete|draft-diff|draft-check|file-request|file-status|file-view"}'; exit 2 ;;

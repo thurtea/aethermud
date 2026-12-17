@@ -7,7 +7,7 @@ so the draft is built only from what is true now: the game's state (./mud.sh sta
 the last restart, log/errors, git status, and the owner's lists in docs/finish-list.md and docs/next-steps.md.
 Read only: nothing is started, written or sent. The 1.x generator is in Git history.
 Usage: next_prompt.py --root <project root> [--state <Tasks state dir>]"""
-import argparse, re, subprocess, sys, time
+import argparse, os, re, subprocess, sys, time
 from pathlib import Path
 
 HEADER = "First, read CLAUDE.md"
@@ -64,10 +64,11 @@ def changed_since(lib, t):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", required=True)
+    ap.add_argument("--lib", default=os.environ.get("STUDIO_LIB"))
     ap.add_argument("--state", default="")
     a = ap.parse_args()
     root = Path(a.root).resolve()
-    lib = root / "nightmare3_fluffos_v2/lib"
+    lib = Path(a.lib).resolve() if a.lib else root / "lib"
     if not (root / "mud.sh").is_file() or not lib.is_dir():
         print("not an AetherMUD root: " + str(root))
         return 2

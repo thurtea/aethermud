@@ -401,6 +401,32 @@ mapping query_tattoos(object player) {
     return _get_tattoos(player);
 }
 
+/* godtattoo-20261216 (owner 2026-12-16): godlings hold every tattoo power
+   innately, with no ink on the body. Not passives (always-on stat bonuses)
+   and nothing visible: query_tattoos() still answers only real tattoos. */
+int query_innate_tattoos(object player) {
+    if(!player) return 0;
+    return lower_case("" + (string)player->query_race()) == "godling";
+}
+
+// Tattoo powers the player can activate: key -> tattoo name. Real tattoos
+// are keyed by body location; a godling's innate powers by their own name.
+mapping query_tattoo_powers(object player) {
+    mapping t;
+    string *names;
+    int i;
+
+    t = _get_tattoos(player) + ([]);
+    if(!query_innate_tattoos(player)) return t;
+    names = keys(__tattoos);
+    for(i = 0; i < sizeof(names); i++) {
+        if((string)__tattoos[names[i]]["type"] == "passive") continue;
+        if(member_array(names[i], values(t)) != -1) continue;
+        t[names[i]] = names[i];
+    }
+    return t;
+}
+
 // Returns the tattoo name at a specific location, or 0 if empty.
 string query_tattoo_at(object player, string location) {
     mapping t;
@@ -546,7 +572,7 @@ int activate_tattoo(object player, string location, object target) {
 
     if(!player || !location) return 0;
     location = lower_case(location);
-    tattoos  = _get_tattoos(player);
+    tattoos  = query_tattoo_powers(player);
     name     = tattoos[location];
 
     if(!name) {
@@ -580,6 +606,7 @@ int activate_tattoo(object player, string location, object target) {
 
     // PPE check
     cost = (int)def["ppe"];
+    if(query_innate_tattoos(player)) cost = 0;   /* godlings pay nothing, as for spells */
     ppe  = (int)player->query_stats("PPE");
     if(ppe < cost) {
         tell_object(player,

@@ -58,11 +58,10 @@ from pathlib import Path
 
 
 def _am_root():
-    """AM_ROOT: the repo root derived from this file's location; the AM_ROOT environment variable overrides it.
-    Refuses unless the directory holds mud.sh and nightmare3_fluffos_v2/lib."""
+    """Find the Studio project root."""
     r = Path(os.environ.get("AM_ROOT") or Path(__file__).resolve().parents[2]).resolve()
-    if not ((r / "mud.sh").is_file() and (r / "nightmare3_fluffos_v2/lib").is_dir()):
-        print(f"REFUSED: {r} is not an AetherMUD root (needs mud.sh and nightmare3_fluffos_v2/lib)", file=sys.stderr)
+    if not (r / "tools/testsuite/run_suite.py").is_file():
+        print(f"REFUSED: {r} is not a Studio project root", file=sys.stderr)
         sys.exit(2)
     return r
 
@@ -1784,6 +1783,13 @@ def suite_of(name):
     if name not in SUITES: die(f"unknown suite '{name}'")
     return SUITES[name]
 
+def suite_refusal(s):
+    if not script_of(s).is_file():
+        return f"suite script missing: {script_of(s)}"
+    if not s.get("configurable_paths"):
+        return "legacy suite does not support the configured library and driver"
+    return None
+
 
 def all_run_dirs(suite_name=None):
     # Several suites can share one candidate folder (death and death-d09, the integ-* suites), so a run
@@ -2075,7 +2081,12 @@ def cmd_start(name, exclusive=False):
     import fcntl
     s = suite_of(name)
     cand = ROOT / s["candidate"]
-    if not script_of(s).exists(): die(f"suite script missing: {script_of(s)}", 3)
+    reason = suite_refusal(s)
+    if reason:
+        die(f"REFUSED: {reason}", 3)
+    ok, why = isolation_ok()
+    if not ok:
+        die(f"REFUSED: network isolation unavailable: {why}", 3)
     (ROOT / ".fx").mkdir(exist_ok=True)
     lock = open(ROOT / ".fx" / "start.lock", "w")
     fcntl.flock(lock, fcntl.LOCK_EX)          # held until this process exits: one start at a time
@@ -2351,6 +2362,10 @@ def request_states():
         if row["latest_run"] is None and runs: row["latest_run"] = brief(runs[0][1])
         if active:
             row.update(state="running", active_run=brief(active[0]), state_detail=f"run {active[0]['run_id']} is in progress")
+            return row
+        reason = suite_refusal(s)
+        if reason:
+            row.update(state="blocked", state_detail="REFUSED: " + reason)
             return row
         latest_cur = None
         for _, r in counted:

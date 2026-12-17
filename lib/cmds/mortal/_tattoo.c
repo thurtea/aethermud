@@ -25,6 +25,7 @@ private int is_tattoo_capable() {
     if(occ == "sunaj assassin") return 1;
     if(occ == "tattooed man") return 1;
     if(occ == "tattoo warrior") return 1;
+    if((int)TATTOO_D->query_innate_tattoos(this_player())) return 1;
     if((int)this_player()->query_property("tattoo_capable")) return 1;
     return 0;
 }
@@ -55,7 +56,7 @@ int cmd_tattoo(string str) {
     }
 
     if(!is_tattoo_capable()) {
-        write("Only Atlanteans and those with the tattoo_capable property have magical tattoos.\n");
+        write("Only Atlanteans, Godlings and those with the tattoo_capable property have tattoo magic.\n");
         return 1;
     }
 
@@ -70,7 +71,7 @@ int cmd_tattoo(string str) {
     }
 
     if(cmd == "list") {
-        tattoos = (mapping)TATTOO_D->query_tattoos(this_player());
+        tattoos = (mapping)TATTOO_D->query_tattoo_powers(this_player());
         if(!tattoos || !sizeof(keys(tattoos))) {
             write("You have no tattoos.\n");
             return 1;
@@ -86,7 +87,7 @@ int cmd_tattoo(string str) {
             else
                 def_str = "";
             write(sprintf("  %2d. %-24s (%s)\n",
-                i + 1, capitalize(name), loc));
+                i + 1, capitalize(name), loc == name ? "innate" : loc));
             if(def_str && strlen(def_str) > 0)
                 write("       " + def_str + "\n");
         }
@@ -111,7 +112,7 @@ int cmd_tattoo(string str) {
                 time_str = remaining + " seconds";
             else
                 time_str = (remaining / 60) + " minutes";
-            tattoos = (mapping)TATTOO_D->query_tattoos(this_player());
+            tattoos = (mapping)TATTOO_D->query_tattoo_powers(this_player());
             name = tattoos ? tattoos[locs[i]] : "unknown";
             write("  " + capitalize(locs[i]) + " (" + capitalize(name) +
                   "): " + time_str + " remaining\n");
@@ -127,7 +128,7 @@ int cmd_tattoo(string str) {
         }
         arg = lower_case(arg);
         resolved = "";
-        tattoos  = (mapping)TATTOO_D->query_tattoos(this_player());
+        tattoos  = (mapping)TATTOO_D->query_tattoo_powers(this_player());
         if(!mapp(tattoos)) tattoos = ([]);
         locs = keys(tattoos);
 
@@ -202,5 +203,7 @@ void help() {
         "Duplicate activation of an active timed tattoo is blocked.\n\n"
         "New tattoos are inscribed by Tattoo Masters (NPCs in Atlantean cities).\n"
         "Atlantean Nomads and Sunaj Assassins begin with starting tattoos.\n"
+        "Godlings hold every tattoo power innately, with no visible tattoos;\n"
+        "for them activation costs no PPE.\n"
     );
 }

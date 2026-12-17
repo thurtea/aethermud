@@ -7,13 +7,13 @@ Usage (from Studio over SSH, through tools/studio/library.sh):
   library.sh show <path>      one file's text (at most 256 KB), size and sha256
   library.sh areas            every folder below domains/ that holds .c files, with the count (names and counts only;
                               Studio 1.8.1 Area Editor). Only names review.sh copy-source accepts; review and sandbox left out
-Output is one JSON object. Paths are relative to nightmare3_fluffos_v2/lib, letters, digits, _ . - / and spaces only.
+Output is one JSON object. Paths are relative to the configured library, letters, digits, _ . - / and spaces only.
 Refused: '..', absolute paths, any symlink on the way, anything outside the allowed roots, every save, log and temp folder,
 the whole /secure tree, and .o files (save data format). Delegated defaults 2026-11-29, owner may override."""
 import hashlib, json, os, re, stat, sys
 from pathlib import Path
 
-LIB = Path(os.environ.get("AMS_LIBRARY_TEST_LIB") or (Path(__file__).resolve().parents[2] / "nightmare3_fluffos_v2" / "lib"))
+LIB = Path(os.environ.get("AMS_LIBRARY_TEST_LIB") or os.environ.get("STUDIO_LIB") or (Path(__file__).resolve().parents[2] / "lib"))
 # AMS_LIBRARY_TEST_LIB: library_check.py only (a disposable tree); Studio passes no environment.
 ROOTS = ("domains", "realms", "cmds", "daemon", "obj", "std", "include", "doc", "news", "www")
 DENY = ("daemon/save", "secure", "log", "tmp", "ftp", "estates", "save", "adm")   # never listed or shown

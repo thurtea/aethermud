@@ -8,12 +8,12 @@ public sealed record Options(string LibRoot, string StagingRoot, string DriverPa
 {
     public static Options Parse(string[] args)
     {
-        var root = FindAetherRoot();
-        var lib = Path.Combine(root, "nightmare3_fluffos_v2", "lib");
-        var staging = Path.Combine(root, "AetherMUDStudio", "staging");
-        var driver = Path.Combine(root, "nightmare3_fluffos_v2", "bin", "driver");
-        var config = Path.Combine(root, "nightmare3_fluffos_v2", "bin", "mudos.cfg");
-        var room = Path.Combine(lib, "domains", "Praxis", "areas", "splynn", "splynn_entry.c");
+        var root = Environment.GetEnvironmentVariable("AM_ROOT") ?? Environment.CurrentDirectory;
+        var lib = Environment.GetEnvironmentVariable("STUDIO_LIB") ?? Path.Combine(root, "lib");
+        var staging = Environment.GetEnvironmentVariable("STUDIO_WORKSPACE") ?? Path.Combine(root, "apps", "studio", "staging");
+        var driver = Environment.GetEnvironmentVariable("STUDIO_DRIVER") ?? Path.Combine(root, "bin", "driver");
+        var config = Environment.GetEnvironmentVariable("STUDIO_CONFIG") ?? Path.Combine(root, "bin", "config.in");
+        string? room = null;
         var check = false;
         var stage = false;
         var validateDriver = false;
@@ -66,23 +66,13 @@ public sealed record Options(string LibRoot, string StagingRoot, string DriverPa
             }
         }
 
+        room ??= Path.Combine(lib, "domains", "Praxis", "areas", "splynn", "splynn_entry.c");
         return new Options(lib, staging, driver, config, room, check, stage, validateDriver, areaReport, validateStagedSet,
             gridLoad, gridSave, gridCheck, sandbox, sbLoad, sbSave, sbReview, sbCheck, sbPublish, sbProvision, review);
     }
 
     static string Next(string[] args, ref int index) =>
         ++index < args.Length ? args[index] : throw new ArgumentException($"{args[index - 1]} requires a value.");
-
-    static string FindAetherRoot()
-    {
-        for (var directory = new DirectoryInfo(Environment.CurrentDirectory); directory is not null; directory = directory.Parent)
-        {
-            if (Directory.Exists(Path.Combine(directory.FullName, "nightmare3_fluffos_v2"))
-                && File.Exists(Path.Combine(directory.FullName, "AGENTS.md")))
-                return directory.FullName;
-        }
-        throw new InvalidOperationException("Run from the AetherMUD workspace or pass --lib, --staging, --driver, and --config.");
-    }
 
     public const string Usage = """
         AetherMUD Studio

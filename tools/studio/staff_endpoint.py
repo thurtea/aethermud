@@ -6,16 +6,15 @@ import argparse, difflib, fcntl, hashlib, json, os, re, secrets, shutil, subproc
 from pathlib import Path
 
 def _am_root():
-    """AM_ROOT: the repo root derived from this file's location; the AM_ROOT environment variable overrides it.
-    Refuses unless the directory holds mud.sh and nightmare3_fluffos_v2/lib."""
+    """Find the Studio project root."""
     r = Path(os.environ.get("AM_ROOT") or Path(__file__).resolve().parents[2]).resolve()
-    if not ((r / "mud.sh").is_file() and (r / "nightmare3_fluffos_v2/lib").is_dir()):
-        print(f"REFUSED: {r} is not an AetherMUD root (needs mud.sh and nightmare3_fluffos_v2/lib)", file=sys.stderr)
+    if not (r / "tools/testsuite/run_suite.py").is_file():
+        print(f"REFUSED: {r} is not a Studio project root", file=sys.stderr)
         sys.exit(2)
     return r
 
 
-PROD_LIB = str(_am_root() / "nightmare3_fluffos_v2/lib")
+PROD_LIB = os.environ.get("STUDIO_LIB") or str(_am_root() / "lib")
 ALPHABET = set("ABCDEFGHJKLMNPQRSTUVWXYZ23456789")
 OPS = {
     "admin": ("skill.grant", "language.grant", "occ.assign", "domain.reset"),

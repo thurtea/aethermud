@@ -25,7 +25,7 @@ string resolve_location(object player, string what) {
     string arg_under, tname;
     int j;
 
-    tattoos = (mapping)TATTOO_D->query_tattoos(player);
+    tattoos = (mapping)TATTOO_D->query_tattoo_powers(player);
     if(!mapp(tattoos) || !sizeof(keys(tattoos))) return "";
     locs = keys(tattoos);
     what = lower_case(what);

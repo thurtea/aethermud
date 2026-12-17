@@ -16,7 +16,7 @@ namespace AetherMUDStudio.Desktop;
 public sealed partial class MainWindow : Window
 {
     readonly ConnectionProfile _profile = ConnectionProfile.Load();
-    readonly TextBox _host = new(), _user = new(), _port = new(), _dir = new();
+    readonly TextBox _host = new(), _user = new(), _port = new(), _dir = new(), _lib = new(), _driver = new(), _config = new();
     readonly Button _check = Btn("Check Connection"), _run = Btn("Run Selected Test"), _cancel = Btn("Cancel"),
                     _refresh = Btn("Refresh History"), _loadRaw = Btn("Load Raw Output");
     readonly TextBlock _conn = new() { TextWrapping = TextWrapping.Wrap };
@@ -76,6 +76,7 @@ public sealed partial class MainWindow : Window
         Width = 1250; Height = 820; MinWidth = 900; MinHeight = 600;     // replaced by the restored placement below
         FontSize = 14;
         _host.Text = _profile.Host; _user.Text = _profile.User; _port.Text = _profile.Port.ToString(); _dir.Text = _profile.ProjectDir;
+        _lib.Text = _profile.LibDir; _driver.Text = _profile.DriverPath; _config.Text = _profile.ConfigPath;
         _host.Watermark = "Fedora machine host name or IP";
         AetherMUDStudio.Core.Redactor.Endpoint = _profile.Host;     // 1.0.1: derived text never carries the endpoint
 
@@ -113,6 +114,9 @@ public sealed partial class MainWindow : Window
         conn.Children.Add(Labeled("SSH user", _user));
         conn.Children.Add(Labeled("SSH port", _port));
         conn.Children.Add(Labeled("Project directory (on Fedora)", _dir));
+        conn.Children.Add(Labeled("Library directory (on Fedora)", _lib));
+        conn.Children.Add(Labeled("Driver file (on Fedora)", _driver));
+        conn.Children.Add(Labeled("Driver config file (on Fedora)", _config));
         conn.Children.Add(_check);
         conn.Children.Add(_conn);
         conn.Children.Add(new TextBlock
@@ -243,9 +247,23 @@ public sealed partial class MainWindow : Window
 
     bool ReadProfile()
     {
+        var targetChanged = _profile.Host != (_host.Text ?? "").Trim() ||
+            _profile.User != (_user.Text ?? "").Trim() || _profile.ProjectDir != (_dir.Text ?? "").Trim() ||
+            _profile.LibDir != (_lib.Text ?? "").Trim() || _profile.DriverPath != (_driver.Text ?? "").Trim() ||
+            _profile.ConfigPath != (_config.Text ?? "").Trim() ||
+            _profile.Port.ToString() != (_port.Text ?? "").Trim();
+        if (targetChanged)
+        {
+            _connected = false;
+            Staff = null;
+            NoteStaff();
+        }
         _profile.Host = (_host.Text ?? "").Trim();
         _profile.User = (_user.Text ?? "").Trim();
         _profile.ProjectDir = (_dir.Text ?? "").Trim();
+        _profile.LibDir = (_lib.Text ?? "").Trim();
+        _profile.DriverPath = (_driver.Text ?? "").Trim();
+        _profile.ConfigPath = (_config.Text ?? "").Trim();
         _profile.Port = int.TryParse((_port.Text ?? "").Trim(), out var p) ? p : 0;
         AetherMUDStudio.Core.Redactor.Endpoint = _profile.Host;
         var bad = _profile.Validate();
@@ -261,6 +279,16 @@ public sealed partial class MainWindow : Window
         _connected = false; UpdateButtons();
         SetState("Connecting...", $"SSH as {_profile.User} to {AetherMUDStudio.Core.EndpointPrivacy.Name(_profile.Host)}", Palette.Info);
         _conn.Text = "";
+        var validation = await Remote.ValidatePaths();
+        if (!validation.Ok || validation.Json()?["ok"]?.GetValue<bool>() != true)
+        {
+            var detail = validation.Json()?["error"]?.ToString();
+            var why = !string.IsNullOrEmpty(detail) ? detail : !string.IsNullOrEmpty(validation.Message) ? validation.Message : validation.Stderr.Trim();
+            SetState("Connection failed", "Remote path validation failed: " + why, Palette.Error);
+            ConnectionError = "Remote path validation failed: " + why;
+            _conn.Text = "Not connected."; _conn.Foreground = Palette.Error;
+            return;
+        }
         var r = await Remote.Suites();
         if (!r.Ok || r.Json() is not JsonArray arr)
         {

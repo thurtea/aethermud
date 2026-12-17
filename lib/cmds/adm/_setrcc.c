@@ -67,6 +67,14 @@ int cmd_setrcc(string str) {
     target->set_stats("rifts_hp",     hp);
     target->set_stats("max_rifts_hp", hp);
 
+    /* godpools-20261216: same reserves makewiz gives a godling */
+    if(race == "godling") {
+        target->set_stats("PPE",     2000);
+        target->set_stats("max_PPE", 2000);
+        target->set_stats("ISP",     2000);
+        target->set_stats("max_ISP", 2000);
+    }
+
     rflags = (string *)RIFTS_D->query_race_flags(race);
     target->setenv("rifts_flags", implode(rflags, ","));
 

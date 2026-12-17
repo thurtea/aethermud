@@ -5,16 +5,15 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 EP = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "staff_endpoint.py"
 def _am_root():
-    """AM_ROOT: the repo root derived from this file's location; the AM_ROOT environment variable overrides it.
-    Refuses unless the directory holds mud.sh and nightmare3_fluffos_v2/lib."""
+    """Find the Studio project root."""
     r = Path(os.environ.get("AM_ROOT") or Path(__file__).resolve().parents[2]).resolve()
-    if not ((r / "mud.sh").is_file() and (r / "nightmare3_fluffos_v2/lib").is_dir()):
-        print(f"REFUSED: {r} is not an AetherMUD root (needs mud.sh and nightmare3_fluffos_v2/lib)", file=sys.stderr)
+    if not (r / "tools/testsuite/run_suite.py").is_file():
+        print(f"REFUSED: {r} is not a Studio project root", file=sys.stderr)
         sys.exit(2)
     return r
 
 
-LIVE = _am_root() / "nightmare3_fluffos_v2/lib"
+LIVE = Path(os.environ.get("STUDIO_LIB") or _am_root() / "lib")
 res = []
 def check(name, ok, detail=""):
     res.append(ok); print(("PASS " if ok else "FAIL ") + name + ("" if ok else " :: " + str(detail)[:300]))

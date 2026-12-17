@@ -115,9 +115,7 @@ try:
     check("B11 file reads and refusals are logged with character and rank; listings are not",
           "qadmin admin browse std/room.c read" in log and "qapprentice apprentice browse doc/help/user/score read" in log
           and "browse refused" in log and "browse std " not in log, log[-400:])
-    live = Path(__file__).resolve().parents[2] / "nightmare3_fluffos_v2/lib"
-    if not live.is_dir():
-        live = Path("/home/thurtea/servers/am/nightmare3_fluffos_v2/lib")
+    live = Path(os.environ.get("STUDIO_LIB") or Path(__file__).resolve().parents[2] / "lib")
     p = run(a, "", lib_=live)
     check("B12 --require-fixture refuses the production library", "refusing the production library" in str(p), p)
     sh = (HERE / "staff.sh").read_text()

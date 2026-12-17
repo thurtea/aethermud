@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -12,7 +13,10 @@ public sealed class ConnectionProfile
     public string Host { get; set; } = "";
     public string User { get; set; } = "thurtea";
     public int Port { get; set; } = 22;
-    public string ProjectDir { get; set; } = "/home/thurtea/servers/am";
+    public string ProjectDir { get; set; } = "";
+    public string LibDir { get; set; } = "";
+    public string DriverPath { get; set; } = "";
+    public string ConfigPath { get; set; } = "";
 
     // Create: GetFolderPath returns "" for a missing folder, which made the profile land in a relative path.
     static string Dir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.Create), "AetherMUDStudio");
@@ -38,8 +42,14 @@ public sealed class ConnectionProfile
         if (!Regex.IsMatch(User, @"^[a-z_][a-z0-9_.\-]{0,31}$")) return "SSH user: letters, digits, _ . - only.";
         if (Port < 1 || Port > 65535) return "Port must be 1-65535.";
         if (!Regex.IsMatch(ProjectDir, @"^/[A-Za-z0-9_./\-]+$") || ProjectDir.Contains("..")) return "Project directory: an absolute Linux path (letters, digits, _ . - /).";
+        if (!ValidPath(LibDir)) return "Library directory: enter an absolute Linux path (letters, digits, _ . - /).";
+        if (!ValidPath(DriverPath)) return "Driver file: enter an absolute Linux path (letters, digits, _ . - /).";
+        if (!ValidPath(ConfigPath)) return "Driver config: enter an absolute Linux path (letters, digits, _ . - /).";
         return null;
     }
+
+    static bool ValidPath(string? value) => value != null &&
+        Regex.IsMatch(value, @"^/[A-Za-z0-9_./\-]+$") && !value.Contains("..");
 }
 
 public enum RemoteFailure { None, Connection, HostKey, Auth, Remote }
@@ -73,6 +83,7 @@ public sealed class RemoteRunner
 
     string RunnerPath => _p.ProjectDir.TrimEnd('/') + "/tools/testsuite/run_suite.py";
 
+    public Task<RemoteResult> ValidatePaths() => Call(new[] { "validate" }, 30, script: _p.ProjectDir.TrimEnd('/') + "/tools/studio/paths.py");
     public Task<RemoteResult> Suites(CancellationToken ct = default) => Call(new[] { "suites" }, 30, ct);
     public Task<RemoteResult> Start(string suite) => Safe(() => Call(new[] { "start", CheckWord(suite) }, 60));
     public Task<RemoteResult> Status(string runId) => Safe(() => Call(new[] { "status", CheckRun(runId) }, 30));
@@ -175,7 +186,15 @@ public sealed class RemoteRunner
     async Task<RemoteResult> CallCore(string[] verbArgs, int timeoutSeconds, CancellationToken ct, string? stdin, string? script)
     {
         // Every piece is validated above; single quotes keep the remote shell from interpreting any of it.
-        var remote = (script is null ? "python3 -I '" + RunnerPath + "' " : "'" + script + "' ") + string.Join(" ", verbArgs.Select(a => "'" + a + "'"));
+        var target = _p.LibDir + "\n" + _p.DriverPath + "\n" + _p.ConfigPath;
+        var targetId = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(target))).ToLowerInvariant();
+        var workspace = _p.ProjectDir.TrimEnd('/') + "/apps/studio/staging/targets/" + targetId;
+        var env = "AM_ROOT='" + _p.ProjectDir + "' STUDIO_LIB='" + _p.LibDir +
+                  "' STUDIO_DRIVER='" + _p.DriverPath + "' STUDIO_CONFIG='" + _p.ConfigPath +
+                  "' STUDIO_WORKSPACE='" + workspace + "' ";
+        var executable = script is null ? "python3 -I '" + RunnerPath + "' " :
+            script.EndsWith("/paths.py", StringComparison.Ordinal) ? "python3 -I '" + script + "' " : "'" + script + "' ";
+        var remote = env + executable + string.Join(" ", verbArgs.Select(a => "'" + a + "'"));
         var psi = new ProcessStartInfo(SshExe())
         {
             RedirectStandardOutput = true, RedirectStandardError = true, RedirectStandardInput = true,

@@ -6,7 +6,7 @@
 set -euo pipefail
 # AM_ROOT: the repo root derived from this script's location; the AM_ROOT environment variable overrides it.
 AM_ROOT="$(cd -- "${AM_ROOT:-$(dirname -- "${BASH_SOURCE[0]}")/../..}" 2>/dev/null && pwd -P)" || AM_ROOT=""
-[ -n "$AM_ROOT" ] && [ -f "$AM_ROOT/mud.sh" ] && [ -d "$AM_ROOT/nightmare3_fluffos_v2/lib" ] || { echo '{"error":"not an AetherMUD root (needs mud.sh and nightmare3_fluffos_v2/lib)"}'; exit 2; }
+[ -n "$AM_ROOT" ] && [ -f "$AM_ROOT/tools/testsuite/run_suite.py" ] || { echo '{"error":"invalid Studio project directory"}'; exit 2; }
 ROOT="$AM_ROOT"
 DLL="$ROOT/apps/studio/AetherMUDStudio/src/AetherMUDStudio.Terminal/bin/Release/net9.0/AetherMUDStudio.Terminal.dll"
 export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
